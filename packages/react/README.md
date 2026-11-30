@@ -6,7 +6,7 @@ Headless, customizable Nepali React components built on ui-sdk: BS calendar and 
 import { NepaliUIProvider, NepaliDatePicker, PhoneInput } from "@nepali-ui/react"
 import "@nepali-ui/styles/theme.css"
 
-<NepaliUIProvider lang="ne">
+;<NepaliUIProvider lang="ne">
   <NepaliDatePicker name="date" />
   <PhoneInput name="phone" />
 </NepaliUIProvider>
