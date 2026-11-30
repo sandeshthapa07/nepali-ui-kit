@@ -1,5 +1,6 @@
 "use client"
 
+import { loadLocalLevels } from "@nepali-ui/data"
 import {
   AddressDistrict,
   AddressField,
@@ -76,11 +77,13 @@ const legend = "mb-3 text-base font-semibold"
  */
 export function ShippingBillingAddress({
   className,
+  localLevels = loadLocalLevels,
   ...props
 }: Omit<ShippingBillingAddressProps, "children">) {
   return (
     <ShippingBillingRoot
       className={cn("flex flex-col gap-6", className as string | undefined)}
+      localLevels={localLevels}
       {...props}
     >
       <ShippingAddress

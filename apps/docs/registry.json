@@ -136,7 +136,7 @@
       "name": "address-fields",
       "type": "registry:ui",
       "title": "Address Fields",
-      "description": "Province, district, municipality and ward that cascade, with tole and landmark, in Nepali or English.",
+      "description": "Province, district, municipality and ward that cascade, with tole and landmark, in Nepali or English, with all 753 municipalities and their wards.",
       "dependencies": [
         "@nepali-ui/react",
         "@nepali-ui/core",
@@ -156,7 +156,7 @@
       "name": "shipping-billing-address",
       "type": "registry:ui",
       "title": "Shipping and Billing Address",
-      "description": "Checkout addresses: shipping, a same-as-shipping checkbox, and billing.",
+      "description": "Checkout addresses: shipping, a same-as-shipping checkbox, and billing, with all 753 municipalities and their wards.",
       "dependencies": [
         "@nepali-ui/react",
         "@nepali-ui/core",

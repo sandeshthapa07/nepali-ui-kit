@@ -1,5 +1,6 @@
 "use client"
 
+import { loadLocalLevels } from "@nepali-ui/data"
 import {
   AddressDistrict,
   AddressField,
@@ -46,16 +47,20 @@ export type StyledAddressFieldsProps = Omit<AddressFieldsProps, "children"> & {
 
 /**
  * A styled Nepali address form: province, district, municipality and ward cascade, then tole and
- * landmark. It's your file now: reorder fields, drop the landmark, or change the grid.
+ * landmark. Municipalities and wards are selects, from the 753 local levels in @nepali-ui/data,
+ * loaded per province; pass `localLevels={undefined}` to type them instead. It's your file now:
+ * reorder fields, drop the landmark, or change the grid.
  */
 export function AddressFields({
   className,
   showPostalCode = false,
+  localLevels = loadLocalLevels,
   ...props
 }: StyledAddressFieldsProps) {
   return (
     <AddressFieldsRoot
       className={cn("grid gap-4 sm:grid-cols-2", className as string | undefined)}
+      localLevels={localLevels}
       {...props}
     >
       <Field field="province">

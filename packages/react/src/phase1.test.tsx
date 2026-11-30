@@ -1,4 +1,5 @@
 import type { LocalLevel } from "@nepali-ui/data"
+import { loadLocalLevels } from "@nepali-ui/data"
 import { bsCalendar } from "@nepali-ui/primitives"
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
@@ -215,6 +216,30 @@ describe("<AddressFields>", () => {
     await userEvent.selectOptions(municipality, "kathmandu-metro")
     const ward = screen.getByRole("combobox", { name: "Ward no." }) as HTMLSelectElement
     expect(ward.options).toHaveLength(33)
+  })
+})
+
+describe("<AddressFields> with the bundled local levels", () => {
+  test("Kathmandu's 11 local levels and the metropolitan city's 32 wards", async () => {
+    render(
+      <AddressFields
+        lang="en"
+        defaultValue={{ provinceId: 3, districtId: "kathmandu" }}
+        localLevels={loadLocalLevels}
+      >
+        <AddressMunicipality />
+        <AddressWard />
+      </AddressFields>,
+    )
+    await screen.findByRole("option", { name: "Kathmandu Metropolitan City" })
+    const municipality = screen.getByRole("combobox", {
+      name: "Municipality / Rural municipality",
+    }) as HTMLSelectElement
+    expect(municipality.options).toHaveLength(12)
+    await userEvent.selectOptions(municipality, "kathmandu-kathmandu")
+    expect(
+      (screen.getByRole("combobox", { name: "Ward no." }) as HTMLSelectElement).options,
+    ).toHaveLength(33)
   })
 })
 

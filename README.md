@@ -5,22 +5,22 @@ Highly customizable Nepali components for React, built on [ui-sdk](https://ui-sd
 
 Take only what you need:
 
-| Level       | What you get                                                                      | Install                                              |
-| ----------- | --------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Logic       | Digits, NPR and lakh/crore, amounts in words, phone parsing, BS dates             | `@nepali-ui/core`                                    |
-| Data        | Provinces and districts in Nepali and English                                     | `@nepali-ui/data`                                    |
-| Validation  | Standard Schema validators for phone, IDs, BS dates, amounts, addresses           | `@nepali-ui/schemas`                                 |
-| Headless    | Accessible parts with no styles, styled by `data-slot`                            | `@nepali-ui/react`                                   |
-| Vue, Svelte | The calendar, month picker, period grid and phone input for Vue 3.5+ and Svelte 5 | `@nepali-ui/vue`, `@nepali-ui/svelte`                |
-| Plain CSS   | A theme for the headless parts, with tokens and dark mode                         | `@nepali-ui/styles`                                  |
-| Styled      | Tailwind components you copy into your project and own                            | `npx shadcn add https://nepali-ui.dev/r/<item>.json` |
+| Level       | What you get                                                                          | Install                                              |
+| ----------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Logic       | Digits, NPR and lakh/crore, amounts in words, phone parsing, BS dates                 | `@nepali-ui/core`                                    |
+| Data        | Provinces, districts and all 753 local levels with ward counts, in Nepali and English | `@nepali-ui/data`                                    |
+| Validation  | Standard Schema validators for phone, IDs, BS dates, amounts, addresses               | `@nepali-ui/schemas`                                 |
+| Headless    | Accessible parts with no styles, styled by `data-slot`                                | `@nepali-ui/react`                                   |
+| Vue, Svelte | The calendar, month picker, period grid and phone input for Vue 3.5+ and Svelte 5     | `@nepali-ui/vue`, `@nepali-ui/svelte`                |
+| Plain CSS   | A theme for the headless parts, with tokens and dark mode                             | `@nepali-ui/styles`                                  |
+| Styled      | Tailwind components you copy into your project and own                                | `npx shadcn add https://nepali-ui.dev/r/<item>.json` |
 
 ## Packages
 
 ```
 packages/
   core/     @nepali-ui/core    framework-free helpers; re-exports nepali-day-picker's core
-  data/     @nepali-ui/data    7 provinces, 77 districts, stable ids
+  data/     @nepali-ui/data    7 provinces, 77 districts, 753 local levels with wards, stable ids
   primitives/ @nepali-ui/primitives framework-free logic: ui-sdk primitives and every field's rules
   react/    @nepali-ui/react   calendar, date/range pickers, date input, phone, NPR amount, address forms
   vue/      @nepali-ui/vue     every component for Vue, on @ui-sdk/vue
@@ -80,6 +80,22 @@ Svelte through snippets. Where React takes a function (`renderCalendar`, a range
 legends, payment icons), Vue takes a slot and Svelte a snippet. Two naming differences: Vue's
 `FiscalYearPicker` takes `yearStyle` (Vue reserves `style`), and Svelte's period pickers have a fixed
 layout without React's `PeriodPicker*` parts. The registry's styled components and blocks are React only.
+
+## Address data
+
+`@nepali-ui/data` has all 753 local levels (6 metropolitan cities, 11 sub-metropolitan cities, 276
+municipalities, 460 rural municipalities) with their 6,743 wards, from
+[nepali-canonical](https://github.com/ritushishir/nepali-canonical) (CC BY 4.0). Each province is a
+separate file of about 4 KB gzipped, loaded when a district in it is chosen:
+
+```tsx
+import { loadLocalLevels } from "@nepali-ui/data"
+
+;<AddressFields localLevels={loadLocalLevels} /> // municipality and ward become selects
+```
+
+Servers can import everything at once from `@nepali-ui/data/local-levels` (`LOCAL_LEVELS`,
+`getLocalLevels`, `getLocalLevel`). Ids look like `kathmandu-kathmandu` and stay stable; store those.
 
 ## How to customize
 
@@ -161,8 +177,9 @@ Every one of them also ships as a styled Tailwind item in the registry (`apps/do
 Phases 0–4 of the plan. Known gaps before a first release:
 
 - **ui-sdk is in beta** and pinned to `0.1.0-beta.20`; it needs React 19.
-- **Municipalities and wards** are not in `@nepali-ui/data` yet. `AddressFields` types them as text
-  until you pass a `localLevels` source; bundling official data is the next data task.
+- **Local-level spellings:** ward counts and types for all 753 local levels are confirmed against
+  the postal directory, but 153 Nepali names differ between sources; a Nepali speaker should settle
+  them from `packages/data/sources/spelling-review.csv` (see `sources/NOTICE.md`).
 - **Have a Nepali speaker review** `NE_NUMBER_WORDS` (0–99) and the district spellings, and check
   `MOBILE_OPERATORS` prefixes against current NTA allocations, and `ID_RULES` (NID length and
   grouping, passport format) against the issuing offices. All of them can be overridden.

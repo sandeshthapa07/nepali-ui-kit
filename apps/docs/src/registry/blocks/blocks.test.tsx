@@ -35,8 +35,15 @@ describe("CheckoutForm", () => {
     await userEvent.type(screen.getByLabelText("Mobile number"), "9801234567")
     await userEvent.selectOptions(screen.getByLabelText("Province"), "4")
     await userEvent.selectOptions(screen.getByLabelText("District"), "kaski")
-    await userEvent.type(screen.getByLabelText("Municipality / Rural municipality"), "Pokhara")
-    await userEvent.type(screen.getByLabelText("Ward no."), "8")
+    // Municipalities come from @nepali-ui/data, loaded for the province once a district is chosen.
+    const municipality = await screen.findByRole("option", { name: "Pokhara Metropolitan City" })
+    await userEvent.selectOptions(
+      screen.getByLabelText("Municipality / Rural municipality"),
+      municipality,
+    )
+    const ward = screen.getByLabelText("Ward no.") as HTMLSelectElement
+    expect(ward.options).toHaveLength(34) // "Select…" and Pokhara's 33 wards
+    await userEvent.selectOptions(ward, "8")
     const days = within(screen.getByRole("listbox", { name: "Delivery day" }))
     const firstOpenDay = days
       .getAllByRole("option")
@@ -52,7 +59,10 @@ describe("CheckoutForm", () => {
       payment: "cod",
       total: 900 + 200,
       delivery: { slot: "evening" },
-      addresses: { sameAsShipping: true, billing: { districtId: "kaski" } },
+      addresses: {
+        sameAsShipping: true,
+        billing: { districtId: "kaski", municipality: "kaski-pokhara", ward: 8 },
+      },
     })
   })
 })

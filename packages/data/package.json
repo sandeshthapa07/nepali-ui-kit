@@ -1,7 +1,7 @@
 {
   "name": "@nepali-ui/data",
   "version": "0.0.0",
-  "description": "Nepal's provinces and districts in Nepali and English, with stable ids, for address forms.",
+  "description": "Nepal's provinces, districts and 753 local levels with ward counts, in Nepali and English, with stable ids, for address forms. Local levels load per province.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -10,16 +10,22 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./local-levels": {
+      "types": "./dist/local-levels.d.ts",
+      "default": "./dist/local-levels.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "sources/NOTICE.md"
   ],
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "data:local-levels": "node scripts/build-local-levels.mjs"
   },
   "devDependencies": {
     "tsdown": "^0.23.7",

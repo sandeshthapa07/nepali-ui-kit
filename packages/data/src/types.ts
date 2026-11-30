@@ -33,7 +33,10 @@ export interface LocalLevel {
   id: string
   districtId: string
   type: LocalLevelType
+  /** The full name with its type: "काठमाडौं महानगरपालिका", "Kathmandu Metropolitan City". */
   name: LocalizedName
+  /** The name alone: "काठमाडौं", "Kathmandu". */
+  shortName?: LocalizedName
   /** Number of wards. */
   wards: number
 }

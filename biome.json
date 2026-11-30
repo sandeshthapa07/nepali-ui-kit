@@ -7,7 +7,9 @@
       "!**/public/r",
       "!**/node_modules",
       "!**/.turbo",
-      "!**/.svelte-kit"
+      "!**/.svelte-kit",
+      "!**/src/local-levels/province-*.ts",
+      "!**/sources"
     ]
   },
   "formatter": {

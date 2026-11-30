@@ -36,3 +36,9 @@ export {
   KATHMANDU_VALLEY_DISTRICTS,
   type LocalLevelSource,
 } from "./address"
+export {
+  loadAllLocalLevels,
+  loadLocalLevel,
+  loadLocalLevels,
+  loadProvinceLocalLevels,
+} from "./local-levels"
