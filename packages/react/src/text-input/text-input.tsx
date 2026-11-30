@@ -1,6 +1,7 @@
 "use client"
 
-import { isRomanKey, type Lang, transliterate } from "@nepali-ui/core"
+import type { Lang } from "@nepali-ui/core"
+import { RomanTyper } from "@nepali-ui/primitives"
 import { Input } from "@ui-sdk/react/input"
 import { Textarea } from "@ui-sdk/react/textarea"
 import * as React from "react"
@@ -21,63 +22,27 @@ export interface RomanTypingOptions {
  */
 export function useRomanTyping(current: string, options: RomanTypingOptions = {}) {
   const { enabled = true, digits = "ne" } = options
-  const buffer = React.useRef("")
-  const shown = React.useRef("")
+  const typer = React.useMemo(() => new RomanTyper({ digits }), [digits])
   // An edit from outside (a reset, a controlled change) ends the word.
   const last = React.useRef(current)
-  if (last.current !== current) {
-    buffer.current = ""
-    shown.current = ""
-  }
+  if (last.current !== current) typer.reset()
 
   const apply = React.useCallback(
     (next: string): string => {
-      const prev = last.current
-      const write = (text: string) => {
-        last.current = text
-        return text
-      }
-      if (!enabled) {
-        buffer.current = ""
-        shown.current = ""
-        return write(next)
-      }
-      const base = prev.slice(0, prev.length - shown.current.length)
-      const convert = (roman: string) =>
-        transliterate(roman, { digits: digits === "ne", purnabiram: true })
-      if (next.length === prev.length + 1 && next.startsWith(prev)) {
-        const char = next.slice(-1)
-        if (isRomanKey(char)) {
-          buffer.current += char
-          shown.current = convert(buffer.current)
-          return write(base + shown.current)
-        }
-        buffer.current = ""
-        shown.current = ""
-        return write(prev + convert(char))
-      }
-      if (next.length === prev.length - 1 && prev.startsWith(next) && buffer.current) {
-        buffer.current = buffer.current.slice(0, -1)
-        shown.current = convert(buffer.current)
-        return write(base + shown.current)
-      }
-      buffer.current = ""
-      shown.current = ""
-      return write(next)
+      const text = typer.apply(last.current, next, enabled)
+      last.current = text
+      return text
     },
-    [enabled, digits],
+    [typer, enabled],
   )
 
-  const reset = React.useCallback(() => {
-    buffer.current = ""
-    shown.current = ""
-  }, [])
+  const reset = React.useCallback(() => typer.reset(), [typer])
 
   return {
     apply,
     reset,
     /** The romanized letters of the word being typed, for a hint like "namas → नमस". */
-    buffer: () => buffer.current,
+    buffer: () => typer.buffer,
   }
 }
 

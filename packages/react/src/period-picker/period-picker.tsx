@@ -4,19 +4,20 @@ import {
   adToBs,
   BS_RANGE,
   type BsMonth,
-  formatDigits,
-  formatFiscalYear,
-  getFiscalYear,
   type Lang,
   parseBsMonthKey,
   toBsMonthKey,
 } from "@nepali-ui/core"
 import {
+  fiscalYearPickerPage,
+  initialFiscalPageStart,
   initialPickerYear,
+  initialYearPageStart,
   monthPickerPage,
   type PeriodGridOptions,
   type PeriodOption,
   periodGrid,
+  yearPickerPage,
 } from "@nepali-ui/primitives"
 import {
   type PartProps,
@@ -236,7 +237,7 @@ export function PeriodPickerGrid(
   )
 }
 
-const STEP_LABELS: Record<Lang, Record<"month" | "page", { previous: string; next: string }>> = {
+const _STEP_LABELS: Record<Lang, Record<"month" | "page", { previous: string; next: string }>> = {
   ne: {
     month: { previous: "अघिल्लो वर्ष", next: "अर्को वर्ष" },
     page: { previous: "अघिल्ला वर्षहरू", next: "अर्का वर्षहरू" },
@@ -248,9 +249,9 @@ const STEP_LABELS: Record<Lang, Record<"month" | "page", { previous: string; nex
 }
 
 const FIRST_YEAR = BS_RANGE.start.year
-const LAST_YEAR = BS_RANGE.end.year
+const _LAST_YEAR = BS_RANGE.end.year
 
-function bsToday(today: Date | undefined): BsMonth | null {
+function _bsToday(today: Date | undefined): BsMonth | null {
   try {
     const bs = adToBs(today ?? new Date())
     return { year: bs.year, month: bs.month }
@@ -330,7 +331,7 @@ export function BsMonthPicker({
 }
 
 /** The first year of the page holding `year`. The last page ends on `lastYear`, so every page is full. */
-function pageStart(year: number, size: number, lastYear: number): number {
+function _pageStart(year: number, size: number, lastYear: number): number {
   const aligned = FIRST_YEAR + Math.floor((year - FIRST_YEAR) / size) * size
   return Math.max(FIRST_YEAR, Math.min(aligned, lastYear - size + 1))
 }
@@ -366,33 +367,28 @@ export function BsYearPicker({
   const lang = langProp ?? settings.lang
   const digits = digitsProp ?? langProp ?? settings.digits
   const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange)
-  const now = bsToday(today)
-  const first = Math.max(FIRST_YEAR, min ?? FIRST_YEAR)
-  const last = Math.min(LAST_YEAR, max ?? LAST_YEAR)
-  const [start, setStart] = React.useState(
-    pageStart(value ?? now?.year ?? last, pageSize, LAST_YEAR),
-  )
-  const years = Array.from({ length: pageSize }, (_, i) => start + i).filter((y) => y <= LAST_YEAR)
+  const pageOptions = {
+    lang,
+    digits,
+    pageSize,
+    ...(min !== undefined ? { min } : {}),
+    ...(max !== undefined ? { max } : {}),
+    ...(today ? { today } : {}),
+  }
+  const [start, setStart] = React.useState(() => initialYearPageStart(value, pageOptions))
+  const page = yearPickerPage(start, pageOptions)
   return PickerRoot({
     slot: "bs-year-picker",
     name,
     props,
     context: {
-      heading: `${formatDigits(years[0] ?? start, digits)} – ${formatDigits(years.at(-1) ?? start, digits)}`,
-      options: years.map((year) => ({
-        value: String(year),
-        label: formatDigits(year, digits),
-        disabled: year < first || year > last,
-        current: now?.year === year,
-      })),
+      heading: page.heading,
+      options: page.options,
       value: value === null ? null : String(value),
       pick: (key) => setValue(key ? Number(key) : null),
-      previous: start > first ? () => setStart(Math.max(FIRST_YEAR, start - pageSize)) : null,
-      next:
-        start + pageSize <= last
-          ? () => setStart(pageStart(start + pageSize, pageSize, LAST_YEAR))
-          : null,
-      labels: { ...STEP_LABELS[lang].page, grid: lang === "ne" ? "वर्ष" : "Years" },
+      previous: page.previous === null ? null : () => setStart(page.previous as number),
+      next: page.next === null ? null : () => setStart(page.next as number),
+      labels: page.labels,
       disabled,
     },
   })
@@ -441,40 +437,31 @@ export function FiscalYearPicker({
   const lang = langProp ?? settings.lang
   const digits = digitsProp ?? langProp ?? settings.digits
   const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange)
-  let current: number | null = null
-  try {
-    current = getFiscalYear(today ?? new Date(), startMonth ? { startMonth } : {})
-  } catch {
-    current = null
+  const pageOptions = {
+    lang,
+    digits,
+    pageSize,
+    style,
+    showPrefix,
+    ...(startMonth ? { startMonth } : {}),
+    ...(min !== undefined ? { min } : {}),
+    ...(max !== undefined ? { max } : {}),
+    ...(today ? { today } : {}),
   }
-  // A fiscal year runs into the next BS year, so the last one starts a year before the data ends.
-  const lastFy = LAST_YEAR - 1
-  const first = Math.max(FIRST_YEAR, min ?? FIRST_YEAR)
-  const last = Math.min(lastFy, max ?? lastFy)
-  const [start, setStart] = React.useState(pageStart(value ?? current ?? last, pageSize, lastFy))
-  const years = Array.from({ length: pageSize }, (_, i) => start + i).filter((y) => y <= lastFy)
-  const write = (fy: number) => formatFiscalYear(fy, { lang, digits, style, prefix: showPrefix })
+  const [start, setStart] = React.useState(() => initialFiscalPageStart(value, pageOptions))
+  const page = fiscalYearPickerPage(start, pageOptions)
   return PickerRoot({
     slot: "fiscal-year-picker",
     name,
     props,
     context: {
-      heading: `${write(years[0] ?? start)} – ${write(years.at(-1) ?? start)}`,
-      options: years.map((fy) => ({
-        value: String(fy),
-        label: write(fy),
-        name: formatFiscalYear(fy, { lang, digits, style: "full", prefix: true }),
-        disabled: fy < first || fy > last,
-        current: current === fy,
-      })),
+      heading: page.heading,
+      options: page.options,
       value: value === null ? null : String(value),
       pick: (key) => setValue(key ? Number(key) : null),
-      previous: start > first ? () => setStart(Math.max(FIRST_YEAR, start - pageSize)) : null,
-      next:
-        start + pageSize <= last
-          ? () => setStart(pageStart(start + pageSize, pageSize, lastFy))
-          : null,
-      labels: { ...STEP_LABELS[lang].page, grid: lang === "ne" ? "आर्थिक वर्ष" : "Fiscal years" },
+      previous: page.previous === null ? null : () => setStart(page.previous as number),
+      next: page.next === null ? null : () => setStart(page.next as number),
+      labels: page.labels,
       disabled,
     },
   })

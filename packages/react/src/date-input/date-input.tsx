@@ -1,13 +1,7 @@
 "use client"
 
-import {
-  formatBs,
-  type Lang,
-  maskBsDate,
-  type Pattern,
-  parseBsInput,
-  toIsoDate,
-} from "@nepali-ui/core"
+import { type Lang, type Pattern, parseBsInput, toIsoDate } from "@nepali-ui/core"
+import { checkDateInput, maskDateInput, writeDateInput } from "@nepali-ui/primitives"
 import { Input } from "@ui-sdk/react/input"
 import * as React from "react"
 import { dataAttrs, useControllable } from "../internal"
@@ -40,11 +34,6 @@ export type NepaliDateInputProps = Omit<
   name?: string
 }
 
-function inBounds(date: Date, min?: Date, max?: Date): boolean {
-  const iso = toIsoDate(date)
-  return (!min || iso >= toIsoDate(min)) && (!max || iso <= toIsoDate(max))
-}
-
 /**
  * A text field for a BS date. Digits are grouped as typed (`20820112` → `2082-01-12`), Nepali or
  * English digits and month names are accepted, and the value is a plain `Date`. Pair it with
@@ -75,7 +64,7 @@ export function NepaliDateInput({
   const names = lang ?? settings.lang
   const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange)
   const write = React.useCallback(
-    (date: Date | null) => (date ? formatBs(date, format, { lang: names, digits: script }) : ""),
+    (date: Date | null) => writeDateInput(date, { format, lang: names, digits: script }),
     [format, names, script],
   )
   const [text, setText] = React.useState(() => write(value))
@@ -104,7 +93,13 @@ export function NepaliDateInput({
   }
 
   const commit = (nextText: string, final: boolean) => {
-    if (!nextText.trim()) {
+    const check = checkDateInput(nextText, {
+      ...(min ? { min } : {}),
+      ...(max ? { max } : {}),
+      ...(patterns ? { patterns } : {}),
+      final,
+    })
+    if (check.empty) {
       markInvalid(false)
       if (value !== null) {
         lastKey.current = ""
@@ -112,19 +107,18 @@ export function NepaliDateInput({
       }
       return
     }
-    const parsed = parseBsInput(nextText, patterns)
-    if (parsed && inBounds(parsed, min, max)) {
+    if (check.date) {
       markInvalid(false)
-      const key = toIsoDate(parsed)
+      const key = toIsoDate(check.date)
       if (key !== valueKey) {
         lastKey.current = key
-        setValue(parsed)
+        setValue(check.date)
       }
-      if (final) setText(write(parsed))
+      if (final) setText(write(check.date))
       return
     }
     // Partial input isn't wrong yet; a full-length date that doesn't parse, or a blur, is.
-    if (final || parsed || nextText.replace(/\s/g, "").length >= 10) markInvalid(true)
+    if (check.invalid) markInvalid(true)
   }
 
   return (
@@ -138,7 +132,7 @@ export function NepaliDateInput({
         {...props}
         value={text}
         onValueChange={(next) => {
-          const masked = /^[\d०-९\s\-/.]*$/.test(next) ? maskBsDate(next) : next
+          const masked = maskDateInput(next)
           setText(masked)
           commit(masked, false)
         }}

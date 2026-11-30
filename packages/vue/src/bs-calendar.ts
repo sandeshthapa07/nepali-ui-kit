@@ -48,6 +48,39 @@ function slotContent(slot: Slot | undefined, scope: Record<string, unknown>) {
 const optionalBoolean = { type: Boolean, default: undefined } as const
 
 /**
+ * The calendar's settings besides its value and month, shared with the date pickers that wrap
+ * it.
+ */
+export const calendarSettingsProps = {
+  min: { type: Date, default: undefined },
+  max: { type: Date, default: undefined },
+  maxDays: { type: Number, default: undefined },
+  isDateDisabled: { type: Function as PropType<(date: Date) => boolean>, default: undefined },
+  events: { type: Array as PropType<readonly CalendarEvent[]>, default: undefined },
+  lang: { type: String as PropType<Lang>, default: undefined },
+  digits: { type: String as PropType<Lang>, default: undefined },
+  weekStartsOn: { type: Number, default: undefined },
+  weekdayFormat: { type: String as PropType<"narrow" | "short" | "long">, default: undefined },
+  fixedWeeks: optionalBoolean,
+  today: { type: Date, default: undefined },
+  disabled: optionalBoolean,
+  readOnly: optionalBoolean,
+  deselectable: optionalBoolean,
+  labels: { type: Object as PropType<Partial<BsCalendarLabels>>, default: undefined },
+} as const
+
+export type CalendarSettingsKey = keyof typeof calendarSettingsProps
+
+/** The calendar settings set on `props`, leaving out the unset ones. */
+export function pickCalendarSettings(props: Record<string, unknown>): Record<string, unknown> {
+  const settings: Record<string, unknown> = {}
+  for (const key of Object.keys(calendarSettingsProps)) {
+    if (props[key] !== undefined) settings[key] = props[key]
+  }
+  return settings
+}
+
+/**
  * A Bikram Sambat month calendar. Without content it renders a heading, Previous and Next, and the
  * grid. Supports `v-model:value`, `v-model:range` (with `mode="range"`) and `v-model:month`.
  */

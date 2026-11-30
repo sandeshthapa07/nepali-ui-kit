@@ -5,61 +5,28 @@ import {
   type Address,
   type District,
   EMPTY_ADDRESS,
-  getDistricts,
   type LocalLevel,
   type LocalLevelSource,
-  PROVINCES,
+  type Province,
 } from "@nepali-ui/data"
+import {
+  ADDRESS_FIELD_KEYS,
+  ADDRESS_LABELS,
+  type AddressFieldName,
+  type AddressLabels,
+  addressChoices,
+  patchAddress,
+  readPostalCode,
+  readWard,
+  wardOptions,
+} from "@nepali-ui/primitives"
 import { Input } from "@ui-sdk/react/input"
 import type { PartProps } from "@ui-sdk/react/primitive"
 import * as React from "react"
 import { Part, useControllable } from "../internal"
 import { useNepaliUI } from "../provider"
 
-export type AddressFieldName =
-  | "province"
-  | "district"
-  | "municipality"
-  | "ward"
-  | "tole"
-  | "landmark"
-  | "postalCode"
-
-export type AddressLabels = Record<AddressFieldName, string> & { choose: string }
-
-export const ADDRESS_LABELS: Readonly<Record<Lang, AddressLabels>> = {
-  ne: {
-    province: "प्रदेश",
-    district: "जिल्ला",
-    municipality: "नगरपालिका / गाउँपालिका",
-    ward: "वडा नं.",
-    tole: "टोल / सडक",
-    landmark: "नजिकको चिनारी",
-    postalCode: "हुलाक कोड",
-    choose: "छान्नुहोस्",
-  },
-  en: {
-    province: "Province",
-    district: "District",
-    municipality: "Municipality / Rural municipality",
-    ward: "Ward no.",
-    tole: "Tole / Street",
-    landmark: "Landmark",
-    postalCode: "Postal code",
-    choose: "Select…",
-  },
-}
-
-/** Field names the form submits, under `name`: `shipping.provinceId`, `shipping.ward`… */
-const FIELD_KEYS: Record<AddressFieldName, keyof Address> = {
-  province: "provinceId",
-  district: "districtId",
-  municipality: "municipality",
-  ward: "ward",
-  tole: "tole",
-  landmark: "landmark",
-  postalCode: "postalCode",
-}
+export { ADDRESS_LABELS, type AddressFieldName, type AddressLabels }
 
 type AddressContextValue = {
   value: Address
@@ -68,7 +35,7 @@ type AddressContextValue = {
   lang: Lang
   ids: Record<AddressFieldName, string>
   fieldName: (field: AddressFieldName) => string | undefined
-  provinces: typeof PROVINCES
+  provinces: readonly Province[]
   districts: District[]
   levels: readonly LocalLevel[] | null
   loading: boolean
@@ -143,18 +110,7 @@ export function AddressFields({
 
   const set = React.useCallback(
     (patch: Partial<Address>) => {
-      const next = { ...valueRef.current, ...patch }
-      if ("provinceId" in patch && patch.provinceId !== valueRef.current.provinceId) {
-        Object.assign(next, { districtId: null, municipality: "", ward: null })
-      } else if ("districtId" in patch && patch.districtId !== valueRef.current.districtId) {
-        Object.assign(next, { municipality: "", ward: null })
-      } else if (
-        "municipality" in patch &&
-        patch.municipality !== valueRef.current.municipality &&
-        localLevels
-      ) {
-        next.ward = null
-      }
+      const next = patchAddress(valueRef.current, patch, { localLevels: !!localLevels })
       valueRef.current = next
       setValue(next)
     },
@@ -192,27 +148,22 @@ export function AddressFields({
 
   const base = React.useId()
   const ids = Object.fromEntries(
-    (Object.keys(FIELD_KEYS) as AddressFieldName[]).map((field) => [field, `${base}-${field}`]),
+    (Object.keys(ADDRESS_FIELD_KEYS) as AddressFieldName[]).map((field) => [
+      field,
+      `${base}-${field}`,
+    ]),
   ) as Record<AddressFieldName, string>
 
-  const allowedProvinces = filter?.provinces
-  const allowedDistricts = filter?.districts
+  const { provinces, districts } = addressChoices(value, filter)
   const context: AddressContextValue = {
     value,
     set,
     labels: { ...ADDRESS_LABELS[lang], ...labelsProp },
     lang,
     ids,
-    fieldName: (field) => (name ? `${name}.${FIELD_KEYS[field]}` : undefined),
-    provinces: allowedProvinces
-      ? PROVINCES.filter((province) => allowedProvinces.includes(province.id))
-      : PROVINCES,
-    districts:
-      value.provinceId === null
-        ? []
-        : getDistricts(value.provinceId).filter(
-            (district) => !allowedDistricts || allowedDistricts.includes(district.id),
-          ),
+    fieldName: (field) => (name ? `${name}.${ADDRESS_FIELD_KEYS[field]}` : undefined),
+    provinces,
+    districts,
     levels,
     loading,
     hasSource: !!localLevels,
@@ -462,27 +413,15 @@ export function AddressWard(props: (PartProps<"select", SelectState> | TextProps
       address,
       field: "ward",
       value: address.value.ward === null ? "" : String(address.value.ward),
-      onText: (text) => {
-        const digits = text
-          .replace(/[०-९]/g, (d) => String("०१२३४५६७८९".indexOf(d)))
-          .replace(/\D/g, "")
-        address.set({ ward: digits ? Math.min(Number(digits), 99) : null })
-      },
+      onText: (text) => address.set({ ward: readWard(text) }),
       props: { inputMode: "numeric", ...(props as TextProps) },
     })
   }
-  const digits = (n: number) =>
-    address.lang === "ne"
-      ? String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)] ?? d)
-      : String(n)
   return AddressSelect({
     address,
     field: "ward",
     value: address.value.ward === null ? "" : String(address.value.ward),
-    options: Array.from({ length: level.wards }, (_, index) => ({
-      value: String(index + 1),
-      label: digits(index + 1),
-    })),
+    options: wardOptions(level, address.lang),
     onPick: (picked) => address.set({ ward: picked ? Number(picked) : null }),
     emptyDisabled: false,
     props: props as PartProps<"select", SelectState>,
@@ -520,7 +459,7 @@ export function AddressPostalCode(props: TextProps) {
     address,
     field: "postalCode",
     value: address.value.postalCode,
-    onText: (text) => address.set({ postalCode: text.replace(/[^\d०-९]/g, "").slice(0, 5) }),
+    onText: (text) => address.set({ postalCode: readPostalCode(text) }),
     props: { inputMode: "numeric", autoComplete: "postal-code", ...props },
   })
 }

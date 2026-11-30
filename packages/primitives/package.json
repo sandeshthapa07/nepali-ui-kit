@@ -1,7 +1,7 @@
 {
   "name": "@nepali-ui/primitives",
   "version": "0.0.0",
-  "description": "Framework-free ui-sdk primitives for Nepali components: BS calendar, period grid and phone input. Render them with ui-sdk's React, Vue, Svelte, Solid or Web Component adapters.",
+  "description": "Framework-free logic for Nepali components: ui-sdk primitives (BS calendar, period grid, phone input) and the field logic (dates, amounts, IDs, romanized typing, addresses, delivery) shared by the React, Vue and Svelte packages.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -35,6 +35,7 @@
   },
   "dependencies": {
     "@nepali-ui/core": "workspace:^",
+    "@nepali-ui/data": "workspace:^",
     "nepali-day-picker": "^0.3.0"
   },
   "peerDependencies": {

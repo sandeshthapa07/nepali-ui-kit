@@ -1,13 +1,7 @@
 "use client"
 
-import {
-  amountInWords,
-  formatAmountInput,
-  formatNpr,
-  type Grouping,
-  type Lang,
-  parseAmount,
-} from "@nepali-ui/core"
+import { amountInWords, formatNpr, type Grouping, type Lang, parseAmount } from "@nepali-ui/core"
+import { amountOutOfRange, editAmountInput, writeAmountInput } from "@nepali-ui/primitives"
 import { Input } from "@ui-sdk/react/input"
 import type { PartProps } from "@ui-sdk/react/primitive"
 import * as React from "react"
@@ -100,47 +94,34 @@ export function NPRCurrencyInput({
   const words = lang ?? settings.lang
   const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange)
   const show = React.useCallback(
-    (amount: number | null) =>
-      amount === null
-        ? ""
-        : formatAmountInput(String(amount), { grouping, decimals, digits: script }),
+    (amount: number | null) => writeAmountInput(amount, { grouping, decimals, digits: script }),
     [grouping, decimals, script],
   )
   const [text, setTextState] = React.useState(() => show(value))
-  const caret = React.useRef<{ el: HTMLInputElement; digits: number } | null>(null)
+  const caret = React.useRef<{ el: HTMLInputElement; index: number } | null>(null)
 
   // A value from outside replaces the text unless the text already reads as it.
   React.useEffect(() => {
     setTextState((current) => (parseAmount(current) === value ? current : show(value)))
   }, [value, show])
 
-  // Put the caret back after the same number of digits it followed before grouping changed.
+  // Put the caret back after the same digit it followed before grouping changed.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs after each new text is rendered.
   React.useLayoutEffect(() => {
     const pending = caret.current
     if (!pending) return
     caret.current = null
-    let seen = 0
-    let index = 0
-    while (index < text.length && seen < pending.digits) {
-      if (/[\d०-९.]/.test(text[index] ?? "")) seen++
-      index++
-    }
     if (pending.el.ownerDocument.activeElement === pending.el)
-      pending.el.setSelectionRange(index, index)
+      pending.el.setSelectionRange(pending.index, pending.index)
   }, [text])
 
-  const amount = parseAmount(text)
-  const invalid =
-    amount !== null && ((min !== undefined && amount < min) || (max !== undefined && amount > max))
+  const invalid = amountOutOfRange(parseAmount(text), min, max)
 
   const setText = (next: string, at: number | null, el: HTMLInputElement | null) => {
-    const formatted = formatAmountInput(next, { grouping, decimals, digits: script })
-    if (el && at !== null) {
-      caret.current = { el, digits: (next.slice(0, at).match(/[\d०-९.]/g) ?? []).length }
-    }
-    setTextState(formatted)
-    const parsed = parseAmount(formatted)
-    if (parsed !== value) setValue(parsed)
+    const edit = editAmountInput(next, el ? at : null, { grouping, decimals, digits: script })
+    if (el && edit.caret !== null) caret.current = { el, index: edit.caret }
+    setTextState(edit.text)
+    if (edit.value !== value) setValue(edit.value)
   }
 
   const context: CurrencyContextValue = {

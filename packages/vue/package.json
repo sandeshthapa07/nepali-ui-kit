@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@nepali-ui/core": "workspace:^",
+    "@nepali-ui/data": "workspace:^",
     "@nepali-ui/primitives": "workspace:^",
     "nepali-day-picker": "^0.3.0"
   },

@@ -1,6 +1,11 @@
 "use client"
 
 import type { Lang } from "@nepali-ui/core"
+import {
+  getPaymentMethods,
+  type PaymentMethodId,
+  type PaymentMethodInfo,
+} from "@nepali-ui/primitives"
 import type { PartProps } from "@ui-sdk/react/primitive"
 import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/react/radio"
 import * as React from "react"
@@ -8,50 +13,11 @@ import { Part, useControllable } from "../internal"
 import { useNepaliUI } from "../provider"
 
 /** A way to pay. Bring your own `icon`: this package ships no payment brands' logos. */
-export interface PaymentMethod {
-  id: string
-  label: string
-  description?: string
+export interface PaymentMethod extends PaymentMethodInfo {
   icon?: React.ReactNode
-  disabled?: boolean
 }
 
-export type PaymentMethodId = "esewa" | "khalti" | "connectips" | "fonepay" | "card" | "cod"
-
-const NAMES: Record<PaymentMethodId, Record<Lang, { label: string; description: string }>> = {
-  esewa: {
-    ne: { label: "ई-सेवा", description: "ई-सेवा वालेटबाट तिर्नुहोस्" },
-    en: { label: "eSewa", description: "Pay from your eSewa wallet" },
-  },
-  khalti: {
-    ne: { label: "खल्ती", description: "खल्ती वालेटबाट तिर्नुहोस्" },
-    en: { label: "Khalti", description: "Pay from your Khalti wallet" },
-  },
-  connectips: {
-    ne: { label: "कनेक्ट आईपीएस", description: "बैंक खाताबाट सिधै" },
-    en: { label: "connectIPS", description: "Straight from your bank account" },
-  },
-  fonepay: {
-    ne: { label: "फोनपे QR", description: "बैंकको एपले QR स्क्यान गर्नुहोस्" },
-    en: { label: "Fonepay QR", description: "Scan the QR with your bank's app" },
-  },
-  card: {
-    ne: { label: "कार्ड", description: "डेबिट वा क्रेडिट कार्ड" },
-    en: { label: "Card", description: "Debit or credit card" },
-  },
-  cod: {
-    ne: { label: "डेलिभरीमा भुक्तानी", description: "सामान पाउँदा नगद तिर्नुहोस्" },
-    en: { label: "Cash on delivery", description: "Pay cash when it arrives" },
-  },
-}
-
-/** Ready-made methods with names in `lang`; add `icon`s and drop the ones you don't offer. */
-export function getPaymentMethods(
-  lang: Lang = "ne",
-  ids: readonly PaymentMethodId[] = ["esewa", "khalti", "connectips", "fonepay", "card", "cod"],
-): PaymentMethod[] {
-  return ids.map((id) => ({ id, ...NAMES[id][lang] }))
-}
+export { getPaymentMethods, type PaymentMethodId }
 
 const MethodsContext = React.createContext<readonly PaymentMethod[] | null>(null)
 

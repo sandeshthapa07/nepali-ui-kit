@@ -8,18 +8,11 @@ import {
   type Lang,
   type NepalIdKind,
 } from "@nepali-ui/core"
+import { ID_PLACEHOLDERS, idInputState } from "@nepali-ui/primitives"
 import { Input } from "@ui-sdk/react/input"
 import * as React from "react"
 import { dataAttrs, useControllable } from "../internal"
 import { useNepaliUI } from "../provider"
-
-const PLACEHOLDERS: Record<NepalIdKind, string> = {
-  pan: "123456789",
-  vat: "123456789",
-  citizenship: "27-01-73-01234",
-  nid: "123-456-789-0",
-  passport: "PA1234567",
-}
 
 export type NepaliIdInputProps = Omit<
   React.ComponentProps<typeof Input>,
@@ -63,24 +56,18 @@ export function NepaliIdInput({
   useNepaliUI()
   const [value, setValue] = useControllable<string>(valueProp, defaultValue, undefined)
   const [touched, setTouched] = React.useState(false)
-  const check = checkId(kind, value, rule)
-  const full = check.value.length >= rule.maxLength
-  const invalid = check.value !== "" && !check.valid && (full || touched)
-  const shown =
-    digits === "ne"
-      ? check.formatted.replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)] ?? d)
-      : check.formatted
+  const state = idInputState(kind, value, { touched, rule, digits })
   return (
     <>
       <Input
         inputMode={rule.inputMode}
         autoComplete="off"
         spellCheck={false}
-        placeholder={PLACEHOLDERS[kind]}
-        aria-invalid={invalid ? true : undefined}
-        {...dataAttrs({ "nepali-id-input": kind, invalid, valid: check.valid })}
+        placeholder={ID_PLACEHOLDERS[kind]}
+        aria-invalid={state.invalid ? true : undefined}
+        {...dataAttrs({ "nepali-id-input": kind, invalid: state.invalid, valid: state.valid })}
         {...props}
-        value={shown}
+        value={state.shown}
         onValueChange={(text) => {
           const next = checkId(kind, text, rule)
           setTouched(false)
@@ -92,7 +79,7 @@ export function NepaliIdInput({
           onBlur?.(event)
         }}
       />
-      {name ? <input type="hidden" name={name} value={check.value} /> : null}
+      {name ? <input type="hidden" name={name} value={state.value} /> : null}
     </>
   )
 }

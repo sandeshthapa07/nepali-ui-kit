@@ -21,9 +21,9 @@ Take only what you need:
 packages/
   core/     @nepali-ui/core    framework-free helpers; re-exports nepali-day-picker's core
   data/     @nepali-ui/data    7 provinces, 77 districts, stable ids
-  primitives/ @nepali-ui/primitives ui-sdk primitives with no framework: BS calendar, period grid, phone
+  primitives/ @nepali-ui/primitives framework-free logic: ui-sdk primitives and every field's rules
   react/    @nepali-ui/react   calendar, date/range pickers, date input, phone, NPR amount, address forms
-  vue/      @nepali-ui/vue     the primitives' components for Vue, on @ui-sdk/vue
+  vue/      @nepali-ui/vue     every component for Vue, on @ui-sdk/vue
   svelte/   @nepali-ui/svelte  the same for Svelte 5, on @ui-sdk/svelte
   schemas/  @nepali-ui/schemas Standard Schema validators, no dependencies
   styles/   @nepali-ui/styles  tokens.css, theme.css (in the `nepali-ui` cascade layer)
@@ -49,8 +49,9 @@ phone numbers as `+977…`.
 
 ## Vue and Svelte
 
-The calendar, month picker, period grid and phone input also come for Vue and Svelte. They render
-the same primitives with the same `data-slot`s, so `@nepali-ui/styles/theme.css` styles them too.
+Every headless component also comes for Vue and Svelte. All three frameworks call the same
+logic in `@nepali-ui/primitives` and render the same `data-slot`s, so they behave alike and
+`@nepali-ui/styles/theme.css` styles them all.
 
 ```vue
 <script setup lang="ts">
@@ -75,7 +76,10 @@ const date = ref<Date | null>(null)
 ```
 
 Parts and custom layouts work as in React: Vue passes state through scoped slots (`#default="{ state }"`),
-Svelte through snippets. The address, currency, date input and other React compositions aren't ported yet.
+Svelte through snippets. Where React takes a function (`renderCalendar`, a range calendar's `render`,
+legends, payment icons), Vue takes a slot and Svelte a snippet. Two naming differences: Vue's
+`FiscalYearPicker` takes `yearStyle` (Vue reserves `style`), and Svelte's period pickers have a fixed
+layout without React's `PeriodPicker*` parts. The registry's styled components and blocks are React only.
 
 ## How to customize
 

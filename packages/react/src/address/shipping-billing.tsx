@@ -2,32 +2,24 @@
 
 import type { Lang } from "@nepali-ui/core"
 import { type Address, EMPTY_ADDRESS, type LocalLevelSource } from "@nepali-ui/data"
+import {
+  SHIPPING_BILLING_LABELS,
+  type ShippingBillingValue,
+  withSameAsShipping,
+  withShipping,
+} from "@nepali-ui/primitives"
 import type { PartProps } from "@ui-sdk/react/primitive"
 import * as React from "react"
 import { Part, useControllable } from "../internal"
 import { useNepaliUI } from "../provider"
 import { AddressFields, type AddressFieldsProps } from "./address-fields"
 
-export interface ShippingBillingValue {
-  shipping: Address
-  /** Equal to `shipping` while `sameAsShipping` is on. */
-  billing: Address
-  sameAsShipping: boolean
-}
+export type { ShippingBillingValue }
 
 export const EMPTY_SHIPPING_BILLING: Readonly<ShippingBillingValue> = {
   shipping: { ...EMPTY_ADDRESS },
   billing: { ...EMPTY_ADDRESS },
   sameAsShipping: true,
-}
-
-const LABELS: Record<Lang, { shipping: string; billing: string; same: string }> = {
-  ne: { shipping: "ढुवानी ठेगाना", billing: "बिलिङ ठेगाना", same: "बिलिङ ठेगाना ढुवानी ठेगाना जस्तै" },
-  en: {
-    shipping: "Shipping address",
-    billing: "Billing address",
-    same: "Billing address is the same",
-  },
 }
 
 type Context = {
@@ -99,22 +91,12 @@ export function ShippingBillingAddress({
   }
   const context: Context = {
     value,
-    setShipping: (shipping) =>
-      update({
-        ...ref.current,
-        shipping,
-        billing: ref.current.sameAsShipping ? shipping : ref.current.billing,
-      }),
+    setShipping: (shipping) => update(withShipping(ref.current, shipping)),
     setBilling: (billing) => update({ ...ref.current, billing }),
-    setSame: (same) =>
-      update({
-        ...ref.current,
-        sameAsShipping: same,
-        billing: same ? ref.current.shipping : { ...EMPTY_ADDRESS },
-      }),
+    setSame: (same) => update(withSameAsShipping(ref.current, same, EMPTY_ADDRESS)),
     name,
     lang,
-    labels: { ...LABELS[lang], ...labels },
+    labels: { ...SHIPPING_BILLING_LABELS[lang], ...labels },
     shared: { localLevels, filter, disabled, readOnly },
   }
   const content =

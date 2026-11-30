@@ -88,7 +88,7 @@ function step(target: number | null) {
   <PeriodGrid
     aria-label={page.labels.grid}
     options={page.options}
-    value={current ? toBsMonthKey(current) : null}
+    bind:value={() => (current ? toBsMonthKey(current) : null), () => {}}
     {disabled}
     onValueChange={pick}
   />

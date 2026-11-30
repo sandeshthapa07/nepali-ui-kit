@@ -1,39 +1,24 @@
 "use client"
 
-import { addDays, formatBs, type Lang, toIsoDate, WEEKDAYS } from "@nepali-ui/core"
-import type { PeriodOption } from "@nepali-ui/primitives"
+import { type Lang, toIsoDate } from "@nepali-ui/core"
+import {
+  DELIVERY_LABELS,
+  type DeliverySlot,
+  type DeliverySlotValue,
+  deliveryDayOptions,
+  deliverySlotOptions,
+  getDeliverySlots,
+  type PeriodOption,
+  pickDeliveryDay,
+} from "@nepali-ui/primitives"
 import type { PartProps } from "@ui-sdk/react/primitive"
-import { type CalendarEvent, createEventLookup } from "nepali-day-picker/holidays"
+import type { CalendarEvent } from "nepali-day-picker/holidays"
 import * as React from "react"
 import { Part, useControllable } from "../internal"
 import { PeriodGrid, PeriodGridOption, type PeriodGridProps } from "../period-picker/period-picker"
 import { useNepaliUI } from "../provider"
 
-export interface DeliverySlot {
-  id: string
-  label: string
-  disabled?: boolean
-}
-
-export interface DeliverySlotValue {
-  date: Date
-  slot: string | null
-}
-
-const SLOT_LABELS: Record<Lang, [string, string, string]> = {
-  ne: ["बिहान ९–१२", "दिउँसो १२–३", "बेलुका ३–६"],
-  en: ["Morning 9–12", "Afternoon 12–3", "Evening 3–6"],
-}
-
-/** Three slots, morning to evening, in `lang`. */
-export function getDeliverySlots(lang: Lang = "ne"): DeliverySlot[] {
-  const [morning, afternoon, evening] = SLOT_LABELS[lang]
-  return [
-    { id: "morning", label: morning },
-    { id: "afternoon", label: afternoon },
-    { id: "evening", label: evening },
-  ]
-}
+export { type DeliverySlot, type DeliverySlotValue, getDeliverySlots }
 
 type Context = {
   dayOptions: PeriodOption[]
@@ -110,69 +95,28 @@ export function DeliverySlotPicker({
   const lang = langProp ?? settings.lang
   const digits = digitsProp ?? langProp ?? settings.digits
   const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange)
-  const lookup = React.useMemo(() => (events?.length ? createEventLookup(events) : null), [events])
-  const now = today ?? new Date()
-  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-
-  const dayOptions: PeriodOption[] = Array.from({ length: days }, (_, index) => {
-    const offset = startOffset + index
-    const date = addDays(start, offset)
-    const holiday = !!lookup?.(date).some((event) => event.type === "holiday")
-    const saturday = date.getDay() === 6
-    const relative =
-      offset === 0
-        ? lang === "ne"
-          ? "आज"
-          : "Today"
-        : offset === 1
-          ? lang === "ne"
-            ? "भोलि"
-            : "Tomorrow"
-          : null
-    let bs = ""
-    try {
-      bs = formatBs(date, "D MMMM", { lang, digits })
-    } catch {
-      bs = ""
-    }
-    const weekday = WEEKDAYS[lang].short[date.getDay()] ?? ""
-    return {
-      value: toIsoDate(date),
-      label: `${relative ?? weekday} · ${bs}`,
-      name: `${relative ? `${relative}, ` : ""}${WEEKDAYS[lang].long[date.getDay()]} ${bs}`,
-      disabled:
-        (holiday && !deliverOnHolidays) ||
-        (saturday && !deliverOnSaturdays) ||
-        !!isDateDisabled?.(date),
-      current: offset === 0,
-    }
+  const dayOptions = deliveryDayOptions({
+    days,
+    startOffset,
+    deliverOnHolidays,
+    deliverOnSaturdays,
+    lang,
+    digits,
+    ...(events ? { events } : {}),
+    ...(isDateDisabled ? { isDateDisabled } : {}),
+    ...(today ? { today } : {}),
   })
-
-  const slotList = slots ?? getDeliverySlots(lang)
-  const slotOptions: PeriodOption[] = slotList.map((slot) => ({
-    value: slot.id,
-    label: slot.label,
-    disabled: !value || !!slot.disabled || !!isSlotDisabled?.(value.date, slot.id),
-  }))
+  const slotOptions = deliverySlotOptions(slots ?? getDeliverySlots(lang), value, isSlotDisabled)
 
   const context: Context = {
     dayOptions,
     slotOptions,
     value,
-    pickDay: (key) => {
-      if (!key) return setValue(null)
-      const [y, m, d] = key.split("-").map(Number)
-      const date = new Date(y ?? 0, (m ?? 1) - 1, d ?? 1)
-      const keep = value?.slot && !isSlotDisabled?.(date, value.slot) ? value.slot : null
-      setValue({ date, slot: keep })
-    },
+    pickDay: (key) => setValue(pickDeliveryDay(key, value, isSlotDisabled)),
     pickSlot: (key) => {
       if (value) setValue({ date: value.date, slot: key })
     },
-    labels:
-      lang === "ne"
-        ? { days: "डेलिभरी दिन", slots: "समय" }
-        : { days: "Delivery day", slots: "Time" },
+    labels: DELIVERY_LABELS[lang],
     name,
   }
 
