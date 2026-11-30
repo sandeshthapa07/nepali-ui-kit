@@ -1,16 +1,19 @@
 "use client"
 
+import { formatBs } from "@nepali-ui/core"
 import {
   type PartProps,
   type PrimitiveHandle,
   usePart,
   usePrimitive,
 } from "@ui-sdk/react/primitive"
+import { getEventName } from "nepali-day-picker/holidays"
 import * as React from "react"
 import { useNepaliUI } from "../provider"
 import {
   type BsCalendarCell,
   type BsCalendarDayState,
+  type BsCalendarMonthEvent,
   type BsCalendarOptions,
   type BsDateRange,
   bsCalendar,
@@ -137,7 +140,7 @@ const headingLabel = (state: { label: string }) => state.label
 export function BsCalendarHeading({
   children = headingLabel,
   ...props
-}: PartProps<"h2", { month: string; label: string }>) {
+}: PartProps<"h2", { month: string; label: string; adLabel: string }>) {
   return usePart(useCalendar("BsCalendarHeading"), "heading", {}, { ...props, children }, "h2")
 }
 
@@ -337,6 +340,44 @@ export function BsCalendarDay({
   ...props
 }: Omit<PartProps<"td", BsCalendarDayState>, "value"> & { value: string }) {
   return usePart(useCalendar("BsCalendarDay"), "day", { value }, { ...props, children }, "td")
+}
+
+const defaultEvents = (state: { events: BsCalendarMonthEvent[] }) =>
+  state.events.map((entry) => <BsCalendarEvent key={eventKey(entry)} entry={entry} />)
+
+function eventKey(entry: BsCalendarMonthEvent): string {
+  return `${entry.dates[0]?.getTime() ?? 0}-${typeof entry.event.name === "string" ? entry.event.name : (entry.event.name.en ?? entry.event.name.ne)}`
+}
+
+/**
+ * The holidays and events of the month shown, as a list. Children can be a function of the
+ * events, to lay them out yourself; each entry has the event, its days and whether it's a holiday.
+ */
+export function BsCalendarEvents({
+  children = defaultEvents,
+  ...props
+}: PartProps<"ul", { month: string; events: BsCalendarMonthEvent[] }>) {
+  return usePart(useCalendar("BsCalendarEvents"), "events", {}, { ...props, children }, "ul")
+}
+
+/** One entry of `BsCalendarEvents`: its days in BS and its name, in the calendar's language. */
+export function BsCalendarEvent({
+  entry,
+  ...props
+}: React.ComponentProps<"li"> & { entry: BsCalendarMonthEvent }) {
+  const handle = useCalendar("BsCalendarEvent")
+  const { lang, digits } = handle.instance.get()
+  const first = entry.dates[0]
+  const last = entry.dates.at(-1)
+  const day = (date: Date) => formatBs(date, "D", { lang, digits })
+  const days =
+    first && last && first !== last ? `${day(first)}–${day(last)}` : first ? day(first) : ""
+  return (
+    <li data-slot="bs-calendar-event" data-holiday={entry.holiday ? "" : undefined} {...props}>
+      <span data-slot="bs-calendar-event-days">{days}</span>{" "}
+      <span data-slot="bs-calendar-event-name">{getEventName(entry.event, lang)}</span>
+    </li>
+  )
 }
 
 export { CalendarContext as BsCalendarContext }

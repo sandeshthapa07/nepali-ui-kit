@@ -13,6 +13,7 @@
     "@nepali-ui/core": "workspace:^",
     "@nepali-ui/data": "workspace:^",
     "@nepali-ui/react": "workspace:^",
+    "@nepali-ui/schemas": "workspace:^",
     "@nepali-ui/styles": "workspace:^",
     "@ui-sdk/core": "0.1.0-beta.20",
     "@ui-sdk/react": "0.1.0-beta.20",

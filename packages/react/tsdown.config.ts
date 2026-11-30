@@ -7,6 +7,8 @@ export default defineConfig({
     "currency-input/index": "src/currency-input/index.ts",
     "date-input/index": "src/date-input/index.ts",
     "date-range-picker/index": "src/date-range-picker/index.ts",
+    "id-input/index": "src/id-input/index.ts",
+    "period-picker/index": "src/period-picker/index.ts",
     "bs-calendar/index": "src/bs-calendar/index.ts",
     "date-picker/index": "src/date-picker/index.ts",
     "phone-input/index": "src/phone-input/index.ts",

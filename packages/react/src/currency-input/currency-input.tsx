@@ -293,3 +293,40 @@ export function NPRAmount({
     props: { ...props, children: text },
   })
 }
+
+/**
+ * An amount of rupees in words, for invoices and cheques: `<AmountInWords value={1500.5} />` →
+ * "एक हजार पाँच सय रुपैयाँ पचास पैसा मात्र". Empty for negative or invalid amounts.
+ */
+export function AmountInWords({
+  value,
+  lang,
+  only = true,
+  numberWords,
+  ...props
+}: Omit<PartProps<"span", { value: number; text: string }>, "children"> & {
+  value: number
+  lang?: Lang
+  /** Ends with "Only" / "मात्र". Default `true`. */
+  only?: boolean
+  /** Your own Nepali words for 0–99. */
+  numberWords?: readonly string[]
+}) {
+  const settings = useNepaliUI()
+  let text = ""
+  try {
+    text = amountInWords(value, {
+      lang: lang ?? settings.lang,
+      only,
+      ...(numberWords ? { numberWords } : {}),
+    })
+  } catch {
+    text = ""
+  }
+  return Part({
+    tag: "span",
+    slot: "amount-in-words",
+    state: { value, text },
+    props: { ...props, children: text },
+  })
+}

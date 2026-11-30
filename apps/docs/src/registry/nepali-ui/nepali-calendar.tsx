@@ -4,6 +4,7 @@ import {
   BsCalendar,
   BsCalendarDay,
   BsCalendarGrid,
+  BsCalendarHeading,
   BsCalendarMonthSelect,
   BsCalendarNext,
   BsCalendarPrevious,
@@ -47,6 +48,11 @@ export function NepaliCalendar({ className, showAdDates = false, ...props }: Nep
           <ChevronRightIcon className="size-4" aria-hidden="true" />
         </BsCalendarNext>
       </div>
+      {showAdDates && (
+        <BsCalendarHeading className="-mt-1 mb-2 text-center text-xs font-normal text-muted-foreground">
+          {(state) => state.adLabel}
+        </BsCalendarHeading>
+      )}
       <BsCalendarGrid className="border-collapse">
         <BsCalendarWeekdays>
           {(index) => (

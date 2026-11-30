@@ -171,6 +171,75 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "period-pickers",
+      "type": "registry:ui",
+      "title": "Month, Year and Fiscal Year Pickers",
+      "description": "BsMonthPicker, BsYearPicker and FiscalYearPicker: grids with paging, current period marked, keyboard navigation.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20",
+        "nepali-day-picker",
+        "lucide-react"
+      ],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/registry/nepali-ui/period-pickers.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "holiday-calendar",
+      "type": "registry:ui",
+      "title": "Holiday Calendar",
+      "description": "A wall-calendar BS month with AD dates, the AD months in the heading, and the month's holidays and events listed.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20",
+        "nepali-day-picker",
+        "lucide-react"
+      ],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/registry/nepali-ui/holiday-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "np-holiday": "oklch(0.577 0.245 27.325)"
+        },
+        "dark": {
+          "np-holiday": "oklch(0.704 0.191 22.216)"
+        }
+      }
+    },
+    {
+      "name": "nepali-id-input",
+      "type": "registry:ui",
+      "title": "Nepali ID Input",
+      "description": "PAN, VAT, citizenship, NID and passport number fields that clean, format and check what's typed.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20"
+      ],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/registry/nepali-ui/nepali-id-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

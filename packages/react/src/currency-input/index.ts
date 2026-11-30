@@ -1,6 +1,7 @@
 "use client"
 
 export {
+  AmountInWords,
   NPRAmount,
   NPRCurrencyInput,
   NPRCurrencyInputField,

@@ -13,14 +13,18 @@ import {
   NepaliUIProvider,
   type PhoneStatus,
 } from "@nepali-ui/react"
+import { nepalId, phone } from "@nepali-ui/schemas"
 import { NEPAL_HOLIDAYS } from "nepali-day-picker/holidays"
 import * as React from "react"
 import { AddressFields } from "@/registry/nepali-ui/address-fields"
+import { HolidayCalendar } from "@/registry/nepali-ui/holiday-calendar"
 import { NepaliCalendar } from "@/registry/nepali-ui/nepali-calendar"
 import { NepaliDateInput } from "@/registry/nepali-ui/nepali-date-input"
 import { NepaliDatePicker } from "@/registry/nepali-ui/nepali-date-picker"
 import { NepaliDateRangePicker } from "@/registry/nepali-ui/nepali-date-range-picker"
+import { NepaliIdInput } from "@/registry/nepali-ui/nepali-id-input"
 import { NPRCurrencyInput } from "@/registry/nepali-ui/npr-currency-input"
+import { BsMonthPicker, FiscalYearPicker } from "@/registry/nepali-ui/period-pickers"
 import { PhoneInput } from "@/registry/nepali-ui/phone-input"
 import { ShippingBillingAddress } from "@/registry/nepali-ui/shipping-billing-address"
 
@@ -123,6 +127,34 @@ export function App() {
           install={`npx shadcn@latest add ${REGISTRY}/shipping-billing-address.json`}
         >
           <ShippingBillingAddress name="checkout" />
+        </Section>
+
+        <Section
+          title={t("महिना र आर्थिक वर्ष", "Month and Fiscal Year Pickers")}
+          install={`npx shadcn@latest add ${REGISTRY}/period-pickers.json`}
+        >
+          <div className="flex flex-wrap items-start gap-6">
+            <BsMonthPicker name="month" />
+            <FiscalYearPicker name="fiscalYear" showPrefix />
+          </div>
+        </Section>
+
+        <Section
+          title={t("बिदा पात्रो", "Holiday Calendar")}
+          install={`npx shadcn@latest add ${REGISTRY}/holiday-calendar.json`}
+        >
+          <HolidayCalendar />
+        </Section>
+
+        <Section
+          title={t("परिचय र कर नम्बर", "ID and Tax Numbers")}
+          install={`npx shadcn@latest add ${REGISTRY}/nepali-id-input.json`}
+        >
+          <IdDemo lang={lang} />
+        </Section>
+
+        <Section title={t("प्रमाणीकरण", "Validation schemas")} install="npm i @nepali-ui/schemas">
+          <SchemaDemo lang={lang} />
         </Section>
 
         <Section
@@ -329,6 +361,62 @@ function AddressDemo({ lang }: { lang: Lang }) {
       {address && (
         <p className="text-sm text-muted-foreground">{formatAddress(address, { lang })}</p>
       )}
+    </div>
+  )
+}
+
+function IdDemo({ lang }: { lang: Lang }) {
+  const kinds = [
+    ["pan", "प्यान", "PAN"],
+    ["nid", "राष्ट्रिय परिचय नम्बर", "National ID"],
+    ["citizenship", "नागरिकता नम्बर", "Citizenship"],
+    ["passport", "राहदानी", "Passport"],
+  ] as const
+  return (
+    <div className="grid max-w-xl gap-4 sm:grid-cols-2">
+      {kinds.map(([kind, ne, en]) => (
+        <div key={kind} className="flex flex-col gap-1.5">
+          <label htmlFor={`id-${kind}`} className="text-sm font-medium">
+            {lang === "ne" ? ne : en}
+          </label>
+          <NepaliIdInput id={`id-${kind}`} kind={kind} name={kind} />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function SchemaDemo({ lang }: { lang: Lang }) {
+  const [text, setText] = React.useState("")
+  const [pan, setPan] = React.useState("")
+  const phoneResult = phone({ lang, allow: ["mobile"] })["~standard"].validate(text)
+  const panResult = nepalId("pan", { lang })["~standard"].validate(pan)
+  const show = (result: typeof phoneResult) =>
+    result.issues ? `✗ ${result.issues[0]?.message}` : `✓ ${JSON.stringify(result.value)}`
+  const inputClass = "h-9 rounded-md border bg-background px-3 text-sm"
+  return (
+    <div className="grid max-w-xl gap-3">
+      <p className="text-sm text-muted-foreground">
+        {lang === "ne"
+          ? "Standard Schema: react-hook-form, TanStack Form वा Zod सँग प्रयोग गर्न मिल्छ।"
+          : "Standard Schema: works with react-hook-form, TanStack Form and other consumers."}
+      </p>
+      <input
+        className={inputClass}
+        aria-label="phone()"
+        placeholder="phone({ allow: ['mobile'] })"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <code className="text-xs">{show(phoneResult)}</code>
+      <input
+        className={inputClass}
+        aria-label="nepalId(pan)"
+        placeholder='nepalId("pan")'
+        value={pan}
+        onChange={(e) => setPan(e.target.value)}
+      />
+      <code className="text-xs">{show(panResult)}</code>
     </div>
   )
 }

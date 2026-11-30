@@ -5,13 +5,14 @@ Highly customizable Nepali components for React, built on [ui-sdk](https://ui-sd
 
 Take only what you need:
 
-| Level     | What you get                                                          | Install                                              |
-| --------- | --------------------------------------------------------------------- | ---------------------------------------------------- |
-| Logic     | Digits, NPR and lakh/crore, amounts in words, phone parsing, BS dates | `@nepali-ui/core`                                    |
-| Data      | Provinces and districts in Nepali and English                         | `@nepali-ui/data`                                    |
-| Headless  | Accessible parts with no styles, styled by `data-slot`                | `@nepali-ui/react`                                   |
-| Plain CSS | A theme for the headless parts, with tokens and dark mode             | `@nepali-ui/styles`                                  |
-| Styled    | Tailwind components you copy into your project and own                | `npx shadcn add https://nepali-ui.dev/r/<item>.json` |
+| Level      | What you get                                                            | Install                                              |
+| ---------- | ----------------------------------------------------------------------- | ---------------------------------------------------- |
+| Logic      | Digits, NPR and lakh/crore, amounts in words, phone parsing, BS dates   | `@nepali-ui/core`                                    |
+| Data       | Provinces and districts in Nepali and English                           | `@nepali-ui/data`                                    |
+| Validation | Standard Schema validators for phone, IDs, BS dates, amounts, addresses | `@nepali-ui/schemas`                                 |
+| Headless   | Accessible parts with no styles, styled by `data-slot`                  | `@nepali-ui/react`                                   |
+| Plain CSS  | A theme for the headless parts, with tokens and dark mode               | `@nepali-ui/styles`                                  |
+| Styled     | Tailwind components you copy into your project and own                  | `npx shadcn add https://nepali-ui.dev/r/<item>.json` |
 
 ## Packages
 
@@ -20,6 +21,7 @@ packages/
   core/     @nepali-ui/core    framework-free helpers; re-exports nepali-day-picker's core
   data/     @nepali-ui/data    7 provinces, 77 districts, stable ids
   react/    @nepali-ui/react   calendar, date/range pickers, date input, phone, NPR amount, address forms
+  schemas/  @nepali-ui/schemas Standard Schema validators, no dependencies
   styles/   @nepali-ui/styles  tokens.css, theme.css (in the `nepali-ui` cascade layer)
 apps/
   docs/     playground + shadcn registry (registry.json → public/r)
@@ -94,28 +96,33 @@ pnpm changeset       # record a release note
 
 ## Components
 
-| Component                       | Entry                                | Highlights                                                                           |
-| ------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------ |
-| `BsCalendar`                    | `@nepali-ui/react/bs-calendar`       | Single or range mode, holidays, `maxDays`, month/year selects, BS keyboard paging    |
-| `NepaliDatePicker`              | `@nepali-ui/react/date-picker`       | ui-sdk Popover, hidden AD input, `renderCalendar` for a styled calendar              |
-| `NepaliDateRangePicker`         | `@nepali-ui/react/date-range-picker` | Presets: today, last 7/30 days, this/last BS month, this/last fiscal year            |
-| `NepaliDateInput`               | `@nepali-ui/react/date-input`        | `20820112` → `2082-01-12` as typed, Nepali digits and month names                    |
-| `PhoneInput`                    | `@nepali-ui/react/phone-input`       | +977, operator badge, mobile/landline rules                                          |
-| `NPRCurrencyInput`, `NPRAmount` | `@nepali-ui/react/currency-input`    | Lakh/crore grouping while typing, amount in words                                    |
-| `AddressFields`                 | `@nepali-ui/react/address`           | Province → district → municipality → ward cascade, `filter`, pluggable `localLevels` |
-| `ShippingBillingAddress`        | `@nepali-ui/react/address`           | Same-as-shipping checkbox; billing mirrors shipping until unchecked                  |
+| Component                                                                                                | Entry                                | Highlights                                                                           |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------ |
+| `BsCalendar`                                                                                             | `@nepali-ui/react/bs-calendar`       | Single or range mode, holidays, `maxDays`, month/year selects, BS keyboard paging    |
+| `NepaliDatePicker`                                                                                       | `@nepali-ui/react/date-picker`       | ui-sdk Popover, hidden AD input, `renderCalendar` for a styled calendar              |
+| `NepaliDateRangePicker`                                                                                  | `@nepali-ui/react/date-range-picker` | Presets: today, last 7/30 days, this/last BS month, this/last fiscal year            |
+| `NepaliDateInput`                                                                                        | `@nepali-ui/react/date-input`        | `20820112` → `2082-01-12` as typed, Nepali digits and month names                    |
+| `PhoneInput`                                                                                             | `@nepali-ui/react/phone-input`       | +977, operator badge, mobile/landline rules                                          |
+| `NPRCurrencyInput`, `NPRAmount`                                                                          | `@nepali-ui/react/currency-input`    | Lakh/crore grouping while typing, amount in words                                    |
+| `AddressFields`                                                                                          | `@nepali-ui/react/address`           | Province → district → municipality → ward cascade, `filter`, pluggable `localLevels` |
+| `ShippingBillingAddress`                                                                                 | `@nepali-ui/react/address`           | Same-as-shipping checkbox; billing mirrors shipping until unchecked                  |
+| `BsMonthPicker`, `BsYearPicker`, `FiscalYearPicker`                                                      | `@nepali-ui/react/period-picker`     | Paged grids, current period marked, arrow keys; `PeriodGrid` for your own periods    |
+| `BsCalendarHeading` `adLabel`, `BsCalendarEvents`                                                        | `@nepali-ui/react/bs-calendar`       | Dual BS/AD headings and the month's holiday list (holiday calendar)                  |
+| `AmountInWords`                                                                                          | `@nepali-ui/react/currency-input`    | Rupees and paisa in Nepali or English words                                          |
+| `NepaliIdInput` and `PANInput`, `VATInput`, `CitizenshipNumberInput`, `NationalIdInput`, `PassportInput` | `@nepali-ui/react/id-input`          | Cleans, formats and checks as typed; rules overridable                               |
 
 Every one of them also ships as a styled Tailwind item in the registry (`apps/docs/registry.json`).
 
 ## Status
 
-Phases 0 and 1 of the plan. Known gaps before a first release:
+Phases 0–2 of the plan. Known gaps before a first release:
 
 - **ui-sdk is in beta** and pinned to `0.1.0-beta.20`; it needs React 19.
 - **Municipalities and wards** are not in `@nepali-ui/data` yet. `AddressFields` types them as text
   until you pass a `localLevels` source; bundling official data is the next data task.
 - **Have a Nepali speaker review** `NE_NUMBER_WORDS` (0–99) and the district spellings, and check
-  `MOBILE_OPERATORS` prefixes against current NTA allocations. All three can be overridden.
+  `MOBILE_OPERATORS` prefixes against current NTA allocations, and `ID_RULES` (NID length and
+  grouping, passport format) against the issuing offices. All of them can be overridden.
 - **`nepali-ui.dev`** in the registry URLs and the `@nepali-ui` npm scope are placeholders until
   they are registered.
 - jsdom tests stub the popover and animation APIs; keyboard and screen-reader checks still need a browser.

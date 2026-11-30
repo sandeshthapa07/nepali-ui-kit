@@ -451,4 +451,144 @@
       accent-color: var(--np-primary);
     }
   }
+  /* Calendar events list */
+  [data-slot="bs-calendar-events"] {
+    margin: 0.75rem 0 0;
+    padding: 0.5rem 0 0;
+    list-style: none;
+    font-size: 0.8125rem;
+    border-top: 1px solid var(--np-border);
+
+    &[data-empty] {
+      display: none;
+    }
+  }
+
+  [data-slot="bs-calendar-event"] {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.125rem 0;
+
+    &[data-holiday] [data-slot="bs-calendar-event-days"] {
+      color: var(--np-holiday);
+    }
+  }
+
+  [data-slot="bs-calendar-event-days"] {
+    min-width: 2.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Month, year and fiscal year pickers */
+  [data-period-picker] {
+    display: inline-block;
+    padding: 0.75rem;
+    font-family: var(--np-font);
+    color: var(--np-fg);
+    background: var(--np-bg);
+    border: 1px solid var(--np-border);
+    border-radius: calc(var(--np-radius) + 4px);
+  }
+
+  [data-slot="period-picker-header"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  [data-slot="period-picker-heading"] {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  [data-slot="period-picker-previous"],
+  [data-slot="period-picker-next"] {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    font: inherit;
+    font-size: 1.25rem;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--np-border);
+    border-radius: var(--np-radius);
+    cursor: pointer;
+
+    &[data-disabled] {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+
+  [data-slot="period-grid"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(5rem, 1fr));
+    gap: 0.25rem;
+  }
+
+  [data-slot="period-grid-option"] {
+    height: 2.25rem;
+    padding: 0 0.5rem;
+    font: inherit;
+    font-size: 0.875rem;
+    color: inherit;
+    background: transparent;
+    border: none;
+    border-radius: var(--np-radius);
+    cursor: pointer;
+
+    &:hover:not([data-disabled]) {
+      background: var(--np-muted);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--np-ring);
+      outline-offset: 1px;
+    }
+
+    &[data-current] {
+      box-shadow: inset 0 0 0 1px var(--np-today);
+    }
+
+    &[data-disabled] {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    &[data-selected] {
+      color: var(--np-primary-fg);
+      background: var(--np-primary);
+    }
+  }
+
+  /* ID inputs */
+  [data-nepali-id-input] {
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    color: var(--np-fg);
+    background: var(--np-bg);
+    border: 1px solid var(--np-border);
+    border-radius: var(--np-radius);
+
+    &:focus-visible {
+      outline: 2px solid var(--np-ring);
+      outline-offset: 2px;
+    }
+
+    &[data-invalid] {
+      border-color: var(--np-invalid);
+    }
+
+    &[data-valid] {
+      border-color: var(--np-valid);
+    }
+  }
 }

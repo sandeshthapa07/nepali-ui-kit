@@ -25,6 +25,7 @@ export {
   toIsoDate,
 } from "./date"
 export { formatDigits, hasNepaliDigits, type Lang } from "./digits"
+export { checkId, ID_RULES, type IdCheck, type IdRule, type NepalIdKind } from "./ids"
 export {
   type FormatPhoneOptions,
   formatPhone,

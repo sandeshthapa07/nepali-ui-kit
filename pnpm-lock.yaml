@@ -32,6 +32,9 @@ importers:
       '@nepali-ui/react':
         specifier: workspace:^
         version: link:../../packages/react
+      '@nepali-ui/schemas':
+        specifier: workspace:^
+        version: link:../../packages/schemas
       '@nepali-ui/styles':
         specifier: workspace:^
         version: link:../../packages/styles
@@ -152,6 +155,25 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+      tsdown:
+        specifier: ^0.23.7
+        version: 0.23.7(typescript@7.0.2)
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(jsdom@31.0.1)(vite@8.4.0(jiti@2.7.0)(yaml@2.9.1))
+
+  packages/schemas:
+    dependencies:
+      '@nepali-ui/core':
+        specifier: workspace:^
+        version: link:../core
+      '@nepali-ui/data':
+        specifier: workspace:^
+        version: link:../data
+    devDependencies:
       tsdown:
         specifier: ^0.23.7
         version: 0.23.7(typescript@7.0.2)

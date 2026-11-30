@@ -9,6 +9,7 @@ import {
   type BsMonthGrid,
   bsMonthOf,
   bsToAd,
+  formatAd,
   formatBs,
   formatDigits,
   fromIsoDate,
@@ -406,6 +407,35 @@ export function dayState(state: BsCalendarState, iso: string) {
 
 export type BsCalendarDayState = ReturnType<typeof dayState>
 
+/** The AD months the BS month spans, like "Apr – May 2025" or "Dec 2025 – Jan 2026". */
+function adHeadingLabel(state: BsCalendarState): string {
+  const { start, end } = gridOf(state)
+  const options = { lang: state.lang, digits: state.digits }
+  if (start.getMonth() === end.getMonth()) return formatAd(start, "MMMM YYYY", options)
+  if (start.getFullYear() === end.getFullYear()) {
+    return `${formatAd(start, "MMM", options)} – ${formatAd(end, "MMM YYYY", options)}`
+  }
+  return `${formatAd(start, "MMM YYYY", options)} – ${formatAd(end, "MMM YYYY", options)}`
+}
+
+/** A holiday or event in the month shown, with the days it falls on. */
+export type BsCalendarMonthEvent = { event: CalendarEvent; dates: Date[]; holiday: boolean }
+
+function monthEvents(state: BsCalendarState): BsCalendarMonthEvent[] {
+  const found = new Map<CalendarEvent, BsCalendarMonthEvent>()
+  for (const row of gridOf(state).rows) {
+    for (const cell of row) {
+      if (cell.outside) continue
+      for (const event of cell.events) {
+        const entry = found.get(event) ?? { event, dates: [], holiday: event.type === "holiday" }
+        entry.dates.push(cell.date)
+        found.set(event, entry)
+      }
+    }
+  }
+  return [...found.values()]
+}
+
 function headingLabel(state: BsCalendarState): string {
   return formatBs(gridOf(state).start, "MMMM YYYY", { lang: state.lang, digits: state.digits })
 }
@@ -682,8 +712,12 @@ export const bsCalendar = definePrimitive({
         api.internal.bindRoot()
       },
     }),
-    heading: slot<{}, { month: string; label: string }>({
-      state: (state) => ({ month: state.month, label: headingLabel(state) }),
+    heading: slot<{}, { month: string; label: string; adLabel: string }>({
+      state: (state) => ({
+        month: state.month,
+        label: headingLabel(state),
+        adLabel: adHeadingLabel(state),
+      }),
       attrs: (_state, { id }) => ({ id: `${id}-heading`, "aria-live": "polite" }),
     }),
     previous: slot<{}, { month: string; disabled: boolean }>({
@@ -765,6 +799,13 @@ export const bsCalendar = definePrimitive({
         "aria-disabled": isOff(state) ? "true" : undefined,
         "aria-multiselectable": state.mode === "range" ? "true" : undefined,
         "data-disabled": isOff(state) ? "" : undefined,
+      }),
+    }),
+    events: slot<{}, { month: string; events: BsCalendarMonthEvent[] }>({
+      state: (state) => ({ month: state.month, events: monthEvents(state) }),
+      attrs: (state) => ({
+        "aria-label": state.lang === "ne" ? "बिदा र कार्यक्रम" : "Holidays and events",
+        "data-empty": monthEvents(state).length === 0 ? "" : undefined,
       }),
     }),
     weekdays: slot({ role: "row" }),

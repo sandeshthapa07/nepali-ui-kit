@@ -42,6 +42,14 @@
       "types": "./dist/date-range-picker/index.d.ts",
       "default": "./dist/date-range-picker/index.js"
     },
+    "./id-input": {
+      "types": "./dist/id-input/index.d.ts",
+      "default": "./dist/id-input/index.js"
+    },
+    "./period-picker": {
+      "types": "./dist/period-picker/index.d.ts",
+      "default": "./dist/period-picker/index.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
