@@ -1,0 +1,36 @@
+{
+  "name": "docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "pnpm registry:build && tsc -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json",
+    "registry:build": "shadcn build ./registry.json --output ./public/r"
+  },
+  "dependencies": {
+    "@nepali-ui/core": "workspace:^",
+    "@nepali-ui/data": "workspace:^",
+    "@nepali-ui/react": "workspace:^",
+    "@nepali-ui/styles": "workspace:^",
+    "@ui-sdk/core": "0.1.0-beta.20",
+    "@ui-sdk/react": "0.1.0-beta.20",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.84.0",
+    "nepali-day-picker": "^0.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "shadcn": "^4.23.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}

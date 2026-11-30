@@ -1,0 +1,222 @@
+/*
+ * @nepali-ui plain-CSS theme. Every rule sits in the `nepali-ui` cascade layer, so any CSS of
+ * yours that isn't in a layer wins without !important. Parts are selected by data-slot and
+ * styled from their state attributes: data-selected, data-today, data-holiday, data-outside…
+ */
+@import "./tokens.css";
+
+@layer nepali-ui {
+  /* BS calendar */
+  [data-slot="bs-calendar"] {
+    display: inline-block;
+    padding: 0.75rem;
+    font-family: var(--np-font);
+    color: var(--np-fg);
+    background: var(--np-bg);
+    border: 1px solid var(--np-border);
+    border-radius: calc(var(--np-radius) + 4px);
+  }
+
+  [data-slot="bs-calendar-header"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  [data-slot="bs-calendar-heading"] {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  [data-slot="bs-calendar-previous"],
+  [data-slot="bs-calendar-next"] {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    font: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--np-border);
+    border-radius: var(--np-radius);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--np-muted);
+    }
+
+    &[data-disabled] {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+
+  [data-slot="bs-calendar-month-select"],
+  [data-slot="bs-calendar-year-select"] {
+    font: inherit;
+    color: inherit;
+    background: var(--np-bg);
+    border: 1px solid var(--np-border);
+    border-radius: var(--np-radius);
+    padding: 0.25rem 0.375rem;
+  }
+
+  [data-slot="bs-calendar-grid"] {
+    border-collapse: collapse;
+  }
+
+  [data-slot="bs-calendar-weekday"] {
+    width: 2.25rem;
+    padding-bottom: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--np-muted-fg);
+
+    &[data-saturday] {
+      color: var(--np-saturday);
+    }
+  }
+
+  [data-slot="bs-calendar-day"] {
+    position: relative;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 0.875rem;
+    text-align: center;
+    border-radius: var(--np-radius);
+    cursor: pointer;
+    outline: none;
+
+    &:hover:not([data-disabled]) {
+      background: var(--np-muted);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--np-ring);
+    }
+
+    &[data-saturday],
+    &[data-holiday] {
+      color: var(--np-holiday);
+    }
+
+    &[data-today] {
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px var(--np-today);
+    }
+
+    &[data-event]::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0.25rem;
+      width: 0.25rem;
+      height: 0.25rem;
+      translate: -50% 0;
+      border-radius: 50%;
+      background: var(--np-event);
+    }
+
+    &[data-outside] {
+      color: var(--np-muted-fg);
+      opacity: 0.5;
+    }
+
+    &[data-disabled] {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    &[data-selected] {
+      color: var(--np-primary-fg);
+      background: var(--np-primary);
+    }
+  }
+
+  /* Date picker: ui-sdk Popover parts, marked with data-nepali-date-picker-* */
+  [data-nepali-date-picker-trigger] {
+    display: inline-flex;
+    align-items: center;
+    min-width: 12rem;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    font: inherit;
+    color: var(--np-fg);
+    background: var(--np-bg);
+    border: 1px solid var(--np-border);
+    border-radius: var(--np-radius);
+    cursor: pointer;
+
+    &[data-placeholder] {
+      color: var(--np-muted-fg);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--np-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  [data-nepali-date-picker-content] {
+    margin: 0.25rem 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    filter: drop-shadow(var(--np-shadow));
+  }
+
+  /* Phone input */
+  [data-slot="phone-input"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    font-family: var(--np-font);
+    color: var(--np-fg);
+    background: var(--np-bg);
+    border: 1px solid var(--np-border);
+    border-radius: var(--np-radius);
+
+    &:focus-within {
+      outline: 2px solid var(--np-ring);
+      outline-offset: 2px;
+    }
+
+    &[data-invalid] {
+      border-color: var(--np-invalid);
+    }
+
+    & [data-slot="input"] {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      outline: none;
+    }
+  }
+
+  [data-slot="phone-input-prefix"] {
+    padding-right: 0.5rem;
+    color: var(--np-muted-fg);
+    border-right: 1px solid var(--np-border);
+  }
+
+  [data-slot="phone-input-operator"] {
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    color: var(--np-muted-fg);
+    background: var(--np-muted);
+    border-radius: 999px;
+  }
+}

@@ -1,0 +1,244 @@
+import {
+  amountInWords,
+  formatBs,
+  formatNpr,
+  type Lang,
+  parseAmount,
+  toIsoDate,
+} from "@nepali-ui/core"
+import { getDistricts, localName, PROVINCES } from "@nepali-ui/data"
+import {
+  BsCalendar,
+  PhoneInput as HeadlessPhoneInput,
+  NepaliUIProvider,
+  type PhoneStatus,
+} from "@nepali-ui/react"
+import { NEPAL_HOLIDAYS } from "nepali-day-picker/holidays"
+import * as React from "react"
+import { NepaliCalendar } from "@/registry/nepali-ui/nepali-calendar"
+import { NepaliDatePicker } from "@/registry/nepali-ui/nepali-date-picker"
+import { PhoneInput } from "@/registry/nepali-ui/phone-input"
+
+const REGISTRY = "https://nepali-ui.dev/r"
+
+export function App() {
+  const [lang, setLang] = React.useState<Lang>("ne")
+  const [dark, setDark] = React.useState(false)
+  const t = (ne: string, en: string) => (lang === "ne" ? ne : en)
+
+  React.useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark)
+    document.documentElement.lang = lang
+  }, [dark, lang])
+
+  return (
+    <NepaliUIProvider lang={lang}>
+      <div className="mx-auto max-w-5xl px-4 py-10">
+        <header className="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold">Nepali UI</h1>
+            <p className="mt-1 text-muted-foreground">
+              {t(
+                "ui-sdk मा बनेका, पूर्ण रूपमा अनुकूलन गर्न मिल्ने नेपाली React कम्पोनेन्टहरू।",
+                "Highly customizable Nepali React components, built on ui-sdk.",
+              )}
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              className="h-9 cursor-pointer rounded-md border px-3 text-sm hover:bg-accent"
+              onClick={() => setLang(lang === "ne" ? "en" : "ne")}
+            >
+              {lang === "ne" ? "English" : "नेपाली"}
+            </button>
+            <button
+              type="button"
+              className="h-9 cursor-pointer rounded-md border px-3 text-sm hover:bg-accent"
+              onClick={() => setDark(!dark)}
+            >
+              {dark ? t("उज्यालो", "Light") : t("अँध्यारो", "Dark")}
+            </button>
+          </div>
+        </header>
+
+        <Section
+          title={t("नेपाली पात्रो", "Nepali Calendar")}
+          install={`npx shadcn@latest add ${REGISTRY}/nepali-calendar.json`}
+        >
+          <CalendarDemo lang={lang} />
+        </Section>
+
+        <Section
+          title={t("नेपाली मिति छनोट", "Nepali Date Picker")}
+          install={`npx shadcn@latest add ${REGISTRY}/nepali-date-picker.json`}
+        >
+          <DatePickerDemo lang={lang} />
+        </Section>
+
+        <Section
+          title={t("फोन नम्बर", "Phone Input")}
+          install={`npx shadcn@latest add ${REGISTRY}/phone-input.json`}
+        >
+          <PhoneDemo lang={lang} />
+        </Section>
+
+        <Section
+          title={t("हेडलेस + सादा CSS थिम", "Headless + plain CSS theme")}
+          install="npm i @nepali-ui/react @nepali-ui/styles @ui-sdk/react @ui-sdk/core"
+        >
+          <p className="mb-4 text-sm text-muted-foreground">
+            {t(
+              "उही कम्पोनेन्ट, Tailwind बिना: @nepali-ui/styles/theme.css ले data-slot बाट स्टाइल गर्छ।",
+              "The same components without Tailwind: @nepali-ui/styles/theme.css styles them by data-slot.",
+            )}
+          </p>
+          <div className="flex flex-wrap items-start gap-6">
+            <BsCalendar events={NEPAL_HOLIDAYS} />
+            <HeadlessPhoneInput />
+          </div>
+        </Section>
+
+        <Section
+          title={t("रकम र ठेगाना सहयोगीहरू", "Money and address helpers")}
+          install="npm i @nepali-ui/core @nepali-ui/data"
+        >
+          <HelpersDemo lang={lang} />
+        </Section>
+      </div>
+    </NepaliUIProvider>
+  )
+}
+
+function Section({
+  title,
+  install,
+  children,
+}: {
+  title: string
+  install: string
+  children: React.ReactNode
+}) {
+  return (
+    <section className="mb-12">
+      <h2 className="mb-2 text-xl font-semibold">{title}</h2>
+      <pre className="mb-4 overflow-x-auto rounded-md bg-muted px-3 py-2 text-xs">
+        <code>{install}</code>
+      </pre>
+      <div className="rounded-xl border p-6">{children}</div>
+    </section>
+  )
+}
+
+function CalendarDemo({ lang }: { lang: Lang }) {
+  const [value, setValue] = React.useState<Date | null>(new Date())
+  return (
+    <div className="flex flex-wrap items-start gap-6">
+      <NepaliCalendar value={value} onValueChange={setValue} events={NEPAL_HOLIDAYS} showAdDates />
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+        <dt className="text-muted-foreground">BS</dt>
+        <dd>{value ? formatBs(value, "full", { lang }) : "—"}</dd>
+        <dt className="text-muted-foreground">AD</dt>
+        <dd>{value ? toIsoDate(value) : "—"}</dd>
+      </dl>
+    </div>
+  )
+}
+
+function DatePickerDemo({ lang }: { lang: Lang }) {
+  const [value, setValue] = React.useState<Date | null>(null)
+  const [submitted, setSubmitted] = React.useState<string | null>(null)
+  return (
+    <form
+      className="flex flex-wrap items-center gap-3"
+      onSubmit={(event) => {
+        event.preventDefault()
+        setSubmitted(String(new FormData(event.currentTarget).get("date")))
+      }}
+    >
+      <NepaliDatePicker
+        name="date"
+        value={value}
+        onValueChange={setValue}
+        events={NEPAL_HOLIDAYS}
+        max={new Date()}
+      />
+      <button
+        type="submit"
+        className="h-9 cursor-pointer rounded-md bg-primary px-4 text-sm text-primary-foreground"
+      >
+        {lang === "ne" ? "पेश गर्नुहोस्" : "Submit"}
+      </button>
+      {submitted !== null && (
+        <code className="text-sm text-muted-foreground">date={submitted || "(empty)"}</code>
+      )}
+    </form>
+  )
+}
+
+function PhoneDemo({ lang }: { lang: Lang }) {
+  const [status, setStatus] = React.useState<PhoneStatus | null>(null)
+  return (
+    <div className="flex max-w-md flex-col gap-3">
+      <PhoneInput name="phone" placeholder="98XXXXXXXX" onStatusChange={setStatus} />
+      <code className="text-xs text-muted-foreground">
+        {status
+          ? JSON.stringify({
+              valid: status.valid,
+              e164: status.info?.e164,
+              operator: status.operator,
+              type: status.info?.type,
+            })
+          : lang === "ne"
+            ? "नम्बर टाइप गर्नुहोस्, जस्तै ९८०१२३४५६७"
+            : "Type a number, such as 9801234567"}
+      </code>
+    </div>
+  )
+}
+
+function HelpersDemo({ lang }: { lang: Lang }) {
+  const [amount, setAmount] = React.useState("150000.50")
+  const [provinceId, setProvinceId] = React.useState(3)
+  const value = parseAmount(amount)
+  const inputClass = "h-9 rounded-md border bg-background px-3 text-sm"
+  return (
+    <div className="grid gap-6 md:grid-cols-2">
+      <div className="flex flex-col gap-2">
+        <input
+          className={inputClass}
+          value={amount}
+          onChange={(event) => setAmount(event.target.value)}
+        />
+        {value !== null && (
+          <>
+            <div className="text-lg font-semibold">
+              {formatNpr(value, { symbol: "रु", digits: lang })}
+            </div>
+            <div className="text-sm text-muted-foreground">{amountInWords(value, { lang })}</div>
+          </>
+        )}
+      </div>
+      <div className="flex flex-col gap-2">
+        <select
+          className={inputClass}
+          value={provinceId}
+          onChange={(event) => setProvinceId(Number(event.target.value))}
+        >
+          {PROVINCES.map((province) => (
+            <option key={province.id} value={province.id}>
+              {localName(province, lang)}
+            </option>
+          ))}
+        </select>
+        <select className={inputClass}>
+          {getDistricts(provinceId).map((district) => (
+            <option key={district.id} value={district.id}>
+              {localName(district, lang)}
+            </option>
+          ))}
+        </select>
+      </div>
+    </div>
+  )
+}

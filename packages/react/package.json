@@ -1,0 +1,74 @@
+{
+  "name": "@nepali-ui/react",
+  "version": "0.0.0",
+  "description": "Headless, customizable Nepali React components built on ui-sdk: BS calendar and date picker, phone input and more.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./bs-calendar": {
+      "types": "./dist/bs-calendar/index.d.ts",
+      "default": "./dist/bs-calendar/index.js"
+    },
+    "./date-picker": {
+      "types": "./dist/date-picker/index.d.ts",
+      "default": "./dist/date-picker/index.js"
+    },
+    "./phone-input": {
+      "types": "./dist/phone-input/index.d.ts",
+      "default": "./dist/phone-input/index.js"
+    },
+    "./provider": {
+      "types": "./dist/provider.d.ts",
+      "default": "./dist/provider.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@nepali-ui/core": "workspace:^",
+    "nepali-day-picker": "^0.3.0"
+  },
+  "peerDependencies": {
+    "@ui-sdk/core": "0.1.0-beta.20",
+    "@ui-sdk/react": "0.1.0-beta.20",
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@ui-sdk/core": "0.1.0-beta.20",
+    "@ui-sdk/react": "0.1.0-beta.20",
+    "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsdown": "^0.23.7",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "keywords": [
+    "nepali",
+    "nepal",
+    "react",
+    "date-picker",
+    "bikram-sambat",
+    "phone-input",
+    "headless",
+    "ui-sdk"
+  ]
+}

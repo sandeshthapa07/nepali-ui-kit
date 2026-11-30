@@ -1,0 +1,36 @@
+{
+  "name": "@nepali-ui/data",
+  "version": "0.0.0",
+  "description": "Nepal's provinces and districts in Nepali and English, with stable ids, for address forms.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "tsdown": "^0.23.7",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "keywords": [
+    "nepal",
+    "provinces",
+    "districts",
+    "address",
+    "nepali"
+  ]
+}

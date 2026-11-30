@@ -1,0 +1,105 @@
+# Nepali UI
+
+Highly customizable Nepali components for React, built on [ui-sdk](https://ui-sdk.dev) behaviors and
+[nepali-day-picker](https://www.npmjs.com/package/nepali-day-picker) for every Bikram Sambat date.
+
+Take only what you need:
+
+| Level     | What you get                                                          | Install                                              |
+| --------- | --------------------------------------------------------------------- | ---------------------------------------------------- |
+| Logic     | Digits, NPR and lakh/crore, amounts in words, phone parsing, BS dates | `@nepali-ui/core`                                    |
+| Data      | Provinces and districts in Nepali and English                         | `@nepali-ui/data`                                    |
+| Headless  | Accessible parts with no styles, styled by `data-slot`                | `@nepali-ui/react`                                   |
+| Plain CSS | A theme for the headless parts, with tokens and dark mode             | `@nepali-ui/styles`                                  |
+| Styled    | Tailwind components you copy into your project and own                | `npx shadcn add https://nepali-ui.dev/r/<item>.json` |
+
+## Packages
+
+```
+packages/
+  core/     @nepali-ui/core    framework-free helpers; re-exports nepali-day-picker's core
+  data/     @nepali-ui/data    7 provinces, 77 districts, stable ids
+  react/    @nepali-ui/react   BsCalendar, NepaliDatePicker, PhoneInput, NepaliUIProvider
+  styles/   @nepali-ui/styles  tokens.css, theme.css (in the `nepali-ui` cascade layer)
+apps/
+  docs/     playground + shadcn registry (registry.json → public/r)
+```
+
+## Quick start
+
+```tsx
+import { NepaliUIProvider, NepaliDatePicker, PhoneInput } from "@nepali-ui/react"
+import { NEPAL_HOLIDAYS } from "nepali-day-picker/holidays"
+import "@nepali-ui/styles/theme.css"
+
+;<NepaliUIProvider lang="ne">
+  <NepaliDatePicker name="date" events={NEPAL_HOLIDAYS} max={new Date()} />
+  <PhoneInput name="phone" allow={["mobile"]} />
+</NepaliUIProvider>
+```
+
+Values are plain `Date`s, as in nepali-day-picker; forms submit the day as AD `YYYY-MM-DD` and
+phone numbers as `+977…`.
+
+## How to customize
+
+1. **Props and the provider.** `lang`, `digits`, `weekStartsOn`, `labels`, `min`, `max`,
+   `isDateDisabled`, `events`, `allow`, `operators`. A component's prop beats the provider.
+2. **Tokens.** Override `--np-*` variables (`--np-primary`, `--np-holiday`, `--np-radius`, …).
+3. **Styles by state.** Every part has a `data-slot` and state attributes, such as
+   `[data-slot="bs-calendar-day"][data-holiday]` or Tailwind's `data-holiday:text-red-600`.
+4. **Composition.** Lay out the parts yourself, drop some, or wrap them:
+
+   ```tsx
+   <BsCalendar value={date} onValueChange={setDate}>
+     <BsCalendarMonthSelect />
+     <BsCalendarYearSelect />
+     <BsCalendarGrid>
+       <BsCalendarWeekdays />
+       <BsCalendarWeeks>
+         {(cell) => (
+           <BsCalendarDay value={cell.key}>
+             {(day) => <>{day.label}<small>{day.adLabel}</small></>}
+           </BsCalendarDay>
+         )}
+       </BsCalendarWeeks>
+     </BsCalendarGrid>
+   </BsCalendar>
+   ```
+
+5. **Own the code.** Add a styled component from the registry and edit the file.
+6. **Behavior only.** The primitives (`bsCalendar`, `phoneInput`) are ui-sdk `definePrimitive`
+   definitions, so they can be rendered by ui-sdk's Vue, Svelte, Solid and Web Component adapters later.
+
+**Tailwind and the plain theme together:** declare the layer order before both imports, so a
+Tailwind class always beats the theme:
+
+```css
+@layer theme, base, nepali-ui, components, utilities;
+@import "tailwindcss";
+@import "@nepali-ui/styles/theme.css";
+```
+
+## Develop
+
+```sh
+pnpm install
+pnpm dev             # docs playground at http://localhost:5173
+pnpm build           # every package, the registry and the docs
+pnpm test            # Vitest: core, data, and React components in jsdom
+pnpm typecheck
+pnpm lint            # Biome
+pnpm changeset       # record a release note
+```
+
+## Status
+
+Phase 0 of the plan. Known gaps before a first release:
+
+- **ui-sdk is in beta** and pinned to `0.1.0-beta.20`; it needs React 19.
+- **Municipalities and wards** are not in `@nepali-ui/data` yet; only the `LocalLevel` type exists.
+- **Have a Nepali speaker review** `NE_NUMBER_WORDS` (0–99) and the district spellings, and check
+  `MOBILE_OPERATORS` prefixes against current NTA allocations. All three can be overridden.
+- **`nepali-ui.dev`** in the registry URLs and the `@nepali-ui` npm scope are placeholders until
+  they are registered.
+- jsdom tests stub the popover and animation APIs; keyboard and screen-reader checks still need a browser.

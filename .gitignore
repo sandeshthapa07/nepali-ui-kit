@@ -1,0 +1,7 @@
+node_modules
+dist
+.turbo
+*.tsbuildinfo
+apps/docs/public/r
+coverage
+.DS_Store

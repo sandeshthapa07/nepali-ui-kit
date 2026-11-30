@@ -1,0 +1,72 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "nepali-ui",
+  "homepage": "https://nepali-ui.dev",
+  "items": [
+    {
+      "name": "nepali-calendar",
+      "type": "registry:ui",
+      "title": "Nepali Calendar",
+      "description": "A Bikram Sambat month calendar with holidays, Saturdays, Nepali digits and optional AD dates.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "nepali-day-picker",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20",
+        "lucide-react"
+      ],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/registry/nepali-ui/nepali-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": { "np-holiday": "oklch(0.577 0.245 27.325)" },
+        "dark": { "np-holiday": "oklch(0.704 0.191 22.216)" }
+      }
+    },
+    {
+      "name": "nepali-date-picker",
+      "type": "registry:ui",
+      "title": "Nepali Date Picker",
+      "description": "A BS date picker: a trigger button and the Nepali Calendar in a ui-sdk Popover, with a hidden input for forms.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "nepali-day-picker",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20",
+        "lucide-react"
+      ],
+      "registryDependencies": ["utils", "https://nepali-ui.dev/r/nepali-calendar.json"],
+      "files": [
+        {
+          "path": "src/registry/nepali-ui/nepali-date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone Input",
+      "description": "A Nepali phone number field with +977, Nepali or English digits, the operator badge and a hidden +977 value for forms.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20"
+      ],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/registry/nepali-ui/phone-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

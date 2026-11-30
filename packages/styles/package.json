@@ -1,0 +1,24 @@
+{
+  "name": "@nepali-ui/styles",
+  "version": "0.0.0",
+  "description": "Design tokens and a plain-CSS theme for @nepali-ui/react, styled by data-slot so your own CSS always wins.",
+  "license": "MIT",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./theme.css": "./theme.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "tokens.css",
+    "theme.css"
+  ],
+  "keywords": [
+    "nepali",
+    "css",
+    "theme",
+    "design-tokens"
+  ]
+}

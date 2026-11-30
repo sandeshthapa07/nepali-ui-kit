@@ -1,0 +1,63 @@
+/*
+ * @nepali-ui design tokens. Override any of them on :root, a wrapper, or one component.
+ * Using shadcn/ui? Map them onto its variables, e.g. --np-primary: var(--primary).
+ */
+:root {
+  --np-font: inherit;
+  --np-radius: 0.5rem;
+
+  --np-bg: #ffffff;
+  --np-fg: #18181b;
+  --np-muted: #f4f4f5;
+  --np-muted-fg: #71717a;
+  --np-border: #e4e4e7;
+  --np-ring: #2563eb;
+
+  --np-primary: #c8102e;
+  --np-primary-fg: #ffffff;
+
+  --np-holiday: #dc2626;
+  --np-saturday: #dc2626;
+  --np-today: #c8102e;
+  --np-event: currentColor;
+
+  --np-valid: #16a34a;
+  --np-invalid: #dc2626;
+
+  --np-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) {
+    --np-bg: #18181b;
+    --np-fg: #fafafa;
+    --np-muted: #27272a;
+    --np-muted-fg: #a1a1aa;
+    --np-border: #3f3f46;
+    --np-ring: #60a5fa;
+    --np-primary: #f43f5e;
+    --np-primary-fg: #ffffff;
+    --np-holiday: #f87171;
+    --np-saturday: #f87171;
+    --np-today: #fb7185;
+    --np-valid: #4ade80;
+    --np-invalid: #f87171;
+  }
+}
+
+:root[data-theme="dark"],
+.dark {
+  --np-bg: #18181b;
+  --np-fg: #fafafa;
+  --np-muted: #27272a;
+  --np-muted-fg: #a1a1aa;
+  --np-border: #3f3f46;
+  --np-ring: #60a5fa;
+  --np-primary: #f43f5e;
+  --np-primary-fg: #ffffff;
+  --np-holiday: #f87171;
+  --np-saturday: #f87171;
+  --np-today: #fb7185;
+  --np-valid: #4ade80;
+  --np-invalid: #f87171;
+}
