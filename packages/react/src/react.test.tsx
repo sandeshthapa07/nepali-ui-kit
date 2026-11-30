@@ -1,3 +1,4 @@
+import { bsCalendar } from "@nepali-ui/primitives"
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import * as React from "react"
@@ -10,7 +11,6 @@ import {
   BsCalendarWeekdays,
   BsCalendarWeeks,
 } from "./bs-calendar/bs-calendar"
-import { bsCalendar } from "./bs-calendar/primitive"
 import { NepaliDatePicker } from "./date-picker/date-picker"
 import { PhoneInput } from "./phone-input/phone-input"
 import { NepaliUIProvider } from "./provider"

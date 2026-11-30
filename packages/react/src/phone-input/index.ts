@@ -1,6 +1,13 @@
 "use client"
 
 export {
+  OPERATOR_NAMES,
+  type PhoneInputPrimitiveOptions,
+  type PhoneStatus,
+  phoneInput,
+  phoneStatus,
+} from "@nepali-ui/primitives"
+export {
   PhoneInput,
   PhoneInputField,
   PhoneInputHidden,
@@ -8,10 +15,3 @@ export {
   PhoneInputPrefix,
   type PhoneInputProps,
 } from "./phone-input"
-export {
-  OPERATOR_NAMES,
-  type PhoneInputPrimitiveOptions,
-  type PhoneStatus,
-  phoneInput,
-  phoneStatus,
-} from "./primitive"

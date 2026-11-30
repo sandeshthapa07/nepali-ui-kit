@@ -1,7 +1,14 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "files": {
-    "includes": ["**", "!**/dist", "!**/public/r", "!**/node_modules", "!**/.turbo"]
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/public/r",
+      "!**/node_modules",
+      "!**/.turbo",
+      "!**/.svelte-kit"
+    ]
   },
   "formatter": {
     "indentStyle": "space",
@@ -34,6 +41,21 @@
         "rules": {
           "style": {
             "noDescendingSpecificity": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.svelte"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off",
+            "noUnusedVariables": "off"
+          },
+          "style": {
+            "useConst": "off",
+            "useImportType": "off"
           }
         }
       }

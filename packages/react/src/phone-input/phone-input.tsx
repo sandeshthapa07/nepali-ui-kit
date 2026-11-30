@@ -1,5 +1,12 @@
 "use client"
 
+import {
+  type PhoneInputPrimitiveOptions,
+  type PhoneStatus,
+  phoneInput,
+  phoneInputSettings,
+  phoneStatus,
+} from "@nepali-ui/primitives"
 import type { ChangeDetails } from "@ui-sdk/core"
 import { Input, type InputValueChangeReason } from "@ui-sdk/react/input"
 import {
@@ -10,13 +17,6 @@ import {
 } from "@ui-sdk/react/primitive"
 import * as React from "react"
 import { useNepaliUI } from "../provider"
-import {
-  type PhoneInputPrimitiveOptions,
-  type PhoneStatus,
-  phoneInput,
-  phoneInputSettings,
-  phoneStatus,
-} from "./primitive"
 
 type Handle = PrimitiveHandle<typeof phoneInput>
 

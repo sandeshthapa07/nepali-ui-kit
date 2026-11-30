@@ -1,0 +1,56 @@
+{
+  "name": "@nepali-ui/vue",
+  "version": "0.0.0",
+  "description": "Headless Nepali Vue components on ui-sdk: BS calendar, month picker, period grid and phone input. Same data-slots as @nepali-ui/react, so @nepali-ui/styles works as is.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@nepali-ui/core": "workspace:^",
+    "@nepali-ui/primitives": "workspace:^",
+    "nepali-day-picker": "^0.3.0"
+  },
+  "peerDependencies": {
+    "@ui-sdk/core": "0.1.0-beta.20",
+    "@ui-sdk/vue": "0.1.0-beta.20",
+    "vue": ">=3.5"
+  },
+  "devDependencies": {
+    "@testing-library/user-event": "^14.6.13",
+    "@testing-library/vue": "^8.1.0",
+    "@ui-sdk/core": "0.1.0-beta.20",
+    "@ui-sdk/vue": "0.1.0-beta.20",
+    "@vue/compiler-sfc": "^3.5.46",
+    "jsdom": "^31.0.1",
+    "tsdown": "^0.23.7",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.46"
+  },
+  "keywords": [
+    "nepali",
+    "vue",
+    "bikram-sambat",
+    "calendar",
+    "date-picker",
+    "phone-input",
+    "headless",
+    "ui-sdk"
+  ]
+}

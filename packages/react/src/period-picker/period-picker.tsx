@@ -2,7 +2,6 @@
 
 import {
   adToBs,
-  BS_MONTHS,
   BS_RANGE,
   type BsMonth,
   formatDigits,
@@ -13,6 +12,13 @@ import {
   toBsMonthKey,
 } from "@nepali-ui/core"
 import {
+  initialPickerYear,
+  monthPickerPage,
+  type PeriodGridOptions,
+  type PeriodOption,
+  periodGrid,
+} from "@nepali-ui/primitives"
+import {
   type PartProps,
   type PrimitiveHandle,
   usePart,
@@ -21,7 +27,6 @@ import {
 import * as React from "react"
 import { Part, useControllable } from "../internal"
 import { useNepaliUI } from "../provider"
-import { type PeriodGridOptions, type PeriodOption, periodGrid } from "./primitive"
 
 type Handle = PrimitiveHandle<typeof periodGrid>
 type OptionState = {
@@ -299,33 +304,26 @@ export function BsMonthPicker({
   const lang = langProp ?? settings.lang
   const digits = digitsProp ?? langProp ?? settings.digits
   const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange)
-  const now = bsToday(today)
-  const [year, setYear] = React.useState(defaultYear ?? value?.year ?? now?.year ?? LAST_YEAR)
-  const first = Math.max(FIRST_YEAR, min?.year ?? FIRST_YEAR)
-  const last = Math.min(LAST_YEAR, max?.year ?? LAST_YEAR)
-  const index = (m: BsMonth) => m.year * 12 + m.month
-  const options: PeriodOption[] = BS_MONTHS[lang].long.map((label, i) => {
-    const month = { year, month: i + 1 }
-    return {
-      value: toBsMonthKey(month),
-      label,
-      name: `${label} ${formatDigits(year, digits)}`,
-      disabled: (!!min && index(month) < index(min)) || (!!max && index(month) > index(max)),
-      current: !!now && now.year === year && now.month === i + 1,
-    }
+  const [year, setYear] = React.useState(defaultYear ?? initialPickerYear(value, today))
+  const page = monthPickerPage(year, {
+    lang,
+    digits,
+    ...(min ? { min } : {}),
+    ...(max ? { max } : {}),
+    ...(today ? { today } : {}),
   })
   return PickerRoot({
     slot: "bs-month-picker",
     name,
     props,
     context: {
-      heading: formatDigits(year, digits),
-      options,
+      heading: page.heading,
+      options: page.options,
       value: value ? toBsMonthKey(value) : null,
       pick: (key) => setValue(key ? parseBsMonthKey(key) : null),
-      previous: year > first ? () => setYear(year - 1) : null,
-      next: year < last ? () => setYear(year + 1) : null,
-      labels: { ...STEP_LABELS[lang].month, grid: lang === "ne" ? "महिना" : "Months" },
+      previous: page.previous === null ? null : () => setYear(page.previous as number),
+      next: page.next === null ? null : () => setYear(page.next as number),
+      labels: page.labels,
       disabled,
     },
   })

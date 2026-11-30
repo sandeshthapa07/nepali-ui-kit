@@ -1,6 +1,12 @@
 "use client"
 
 export {
+  type PeriodGridOptions,
+  type PeriodOption,
+  type PeriodValueChangeReason,
+  periodGrid,
+} from "@nepali-ui/primitives"
+export {
   BsMonthPicker,
   type BsMonthPickerProps,
   BsYearPicker,
@@ -15,9 +21,3 @@ export {
   PeriodPickerNext,
   PeriodPickerPrevious,
 } from "./period-picker"
-export {
-  type PeriodGridOptions,
-  type PeriodOption,
-  type PeriodValueChangeReason,
-  periodGrid,
-} from "./primitive"

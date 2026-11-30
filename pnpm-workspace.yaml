@@ -4,3 +4,5 @@ packages:
 minimumReleaseAgeExclude:
   - "@ui-sdk/core@0.1.0-beta.20"
   - "@ui-sdk/react@0.1.0-beta.20"
+  - "@ui-sdk/vue@0.1.0-beta.20"
+  - "@ui-sdk/svelte@0.1.0-beta.20"

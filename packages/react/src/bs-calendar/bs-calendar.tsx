@@ -2,6 +2,14 @@
 
 import { formatBs } from "@nepali-ui/core"
 import {
+  type BsCalendarCell,
+  type BsCalendarDayState,
+  type BsCalendarMonthEvent,
+  type BsCalendarOptions,
+  type BsDateRange,
+  bsCalendar,
+} from "@nepali-ui/primitives"
+import {
   type PartProps,
   type PrimitiveHandle,
   usePart,
@@ -10,14 +18,6 @@ import {
 import { getEventName } from "nepali-day-picker/holidays"
 import * as React from "react"
 import { useNepaliUI } from "../provider"
-import {
-  type BsCalendarCell,
-  type BsCalendarDayState,
-  type BsCalendarMonthEvent,
-  type BsCalendarOptions,
-  type BsDateRange,
-  bsCalendar,
-} from "./primitive"
 
 type Handle = PrimitiveHandle<typeof bsCalendar>
 type GridState = { month: string; rows: BsCalendarCell[][]; weekdays: number[] }

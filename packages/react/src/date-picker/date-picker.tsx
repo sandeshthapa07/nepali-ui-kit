@@ -1,10 +1,10 @@
 "use client"
 
 import { formatBs, type Pattern, toIsoDate } from "@nepali-ui/core"
+import type { BsCalendarOptions } from "@nepali-ui/primitives"
 import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover"
 import * as React from "react"
 import { BsCalendar, type BsCalendarProps } from "../bs-calendar/bs-calendar"
-import type { BsCalendarOptions } from "../bs-calendar/primitive"
 import { useNepaliUI } from "../provider"
 
 type CalendarSettings = Omit<

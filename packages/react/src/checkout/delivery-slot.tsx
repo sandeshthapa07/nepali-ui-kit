@@ -1,12 +1,12 @@
 "use client"
 
 import { addDays, formatBs, type Lang, toIsoDate, WEEKDAYS } from "@nepali-ui/core"
+import type { PeriodOption } from "@nepali-ui/primitives"
 import type { PartProps } from "@ui-sdk/react/primitive"
 import { type CalendarEvent, createEventLookup } from "nepali-day-picker/holidays"
 import * as React from "react"
 import { Part, useControllable } from "../internal"
 import { PeriodGrid, PeriodGridOption, type PeriodGridProps } from "../period-picker/period-picker"
-import type { PeriodOption } from "../period-picker/primitive"
 import { useNepaliUI } from "../provider"
 
 export interface DeliverySlot {

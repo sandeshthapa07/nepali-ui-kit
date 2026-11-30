@@ -1,11 +1,11 @@
 import type { LocalLevel } from "@nepali-ui/data"
+import { bsCalendar } from "@nepali-ui/primitives"
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, test, vi } from "vitest"
 import { AddressFields, AddressMunicipality, AddressWard } from "./address/address-fields"
 import { ShippingBillingAddress } from "./address/shipping-billing"
 import { BsCalendar } from "./bs-calendar/bs-calendar"
-import { bsCalendar } from "./bs-calendar/primitive"
 import {
   NPRCurrencyInput,
   NPRCurrencyInputField,

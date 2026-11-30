@@ -5,14 +5,15 @@ Highly customizable Nepali components for React, built on [ui-sdk](https://ui-sd
 
 Take only what you need:
 
-| Level      | What you get                                                            | Install                                              |
-| ---------- | ----------------------------------------------------------------------- | ---------------------------------------------------- |
-| Logic      | Digits, NPR and lakh/crore, amounts in words, phone parsing, BS dates   | `@nepali-ui/core`                                    |
-| Data       | Provinces and districts in Nepali and English                           | `@nepali-ui/data`                                    |
-| Validation | Standard Schema validators for phone, IDs, BS dates, amounts, addresses | `@nepali-ui/schemas`                                 |
-| Headless   | Accessible parts with no styles, styled by `data-slot`                  | `@nepali-ui/react`                                   |
-| Plain CSS  | A theme for the headless parts, with tokens and dark mode               | `@nepali-ui/styles`                                  |
-| Styled     | Tailwind components you copy into your project and own                  | `npx shadcn add https://nepali-ui.dev/r/<item>.json` |
+| Level       | What you get                                                                      | Install                                              |
+| ----------- | --------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Logic       | Digits, NPR and lakh/crore, amounts in words, phone parsing, BS dates             | `@nepali-ui/core`                                    |
+| Data        | Provinces and districts in Nepali and English                                     | `@nepali-ui/data`                                    |
+| Validation  | Standard Schema validators for phone, IDs, BS dates, amounts, addresses           | `@nepali-ui/schemas`                                 |
+| Headless    | Accessible parts with no styles, styled by `data-slot`                            | `@nepali-ui/react`                                   |
+| Vue, Svelte | The calendar, month picker, period grid and phone input for Vue 3.5+ and Svelte 5 | `@nepali-ui/vue`, `@nepali-ui/svelte`                |
+| Plain CSS   | A theme for the headless parts, with tokens and dark mode                         | `@nepali-ui/styles`                                  |
+| Styled      | Tailwind components you copy into your project and own                            | `npx shadcn add https://nepali-ui.dev/r/<item>.json` |
 
 ## Packages
 
@@ -20,7 +21,10 @@ Take only what you need:
 packages/
   core/     @nepali-ui/core    framework-free helpers; re-exports nepali-day-picker's core
   data/     @nepali-ui/data    7 provinces, 77 districts, stable ids
+  primitives/ @nepali-ui/primitives ui-sdk primitives with no framework: BS calendar, period grid, phone
   react/    @nepali-ui/react   calendar, date/range pickers, date input, phone, NPR amount, address forms
+  vue/      @nepali-ui/vue     the primitives' components for Vue, on @ui-sdk/vue
+  svelte/   @nepali-ui/svelte  the same for Svelte 5, on @ui-sdk/svelte
   schemas/  @nepali-ui/schemas Standard Schema validators, no dependencies
   styles/   @nepali-ui/styles  tokens.css, theme.css (in the `nepali-ui` cascade layer)
 apps/
@@ -42,6 +46,36 @@ import "@nepali-ui/styles/theme.css"
 
 Values are plain `Date`s, as in nepali-day-picker; forms submit the day as AD `YYYY-MM-DD` and
 phone numbers as `+977…`.
+
+## Vue and Svelte
+
+The calendar, month picker, period grid and phone input also come for Vue and Svelte. They render
+the same primitives with the same `data-slot`s, so `@nepali-ui/styles/theme.css` styles them too.
+
+```vue
+<script setup lang="ts">
+import { BsCalendar, PhoneInput } from "@nepali-ui/vue"
+const date = ref<Date | null>(null)
+</script>
+
+<template>
+  <BsCalendar v-model:value="date" lang="ne" />
+  <PhoneInput name="phone" />
+</template>
+```
+
+```svelte
+<script lang="ts">
+  import { BsCalendar, PhoneInput } from "@nepali-ui/svelte"
+  let date = $state<Date | null>(null)
+</script>
+
+<BsCalendar bind:value={date} lang="ne" />
+<PhoneInput name="phone" />
+```
+
+Parts and custom layouts work as in React: Vue passes state through scoped slots (`#default="{ state }"`),
+Svelte through snippets. The address, currency, date input and other React compositions aren't ported yet.
 
 ## How to customize
 
@@ -120,7 +154,7 @@ Every one of them also ships as a styled Tailwind item in the registry (`apps/do
 
 ## Status
 
-Phases 0–3 of the plan. Known gaps before a first release:
+Phases 0–4 of the plan. Known gaps before a first release:
 
 - **ui-sdk is in beta** and pinned to `0.1.0-beta.20`; it needs React 19.
 - **Municipalities and wards** are not in `@nepali-ui/data` yet. `AddressFields` types them as text

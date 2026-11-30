@@ -1,0 +1,57 @@
+{
+  "name": "@nepali-ui/primitives",
+  "version": "0.0.0",
+  "description": "Framework-free ui-sdk primitives for Nepali components: BS calendar, period grid and phone input. Render them with ui-sdk's React, Vue, Svelte, Solid or Web Component adapters.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./bs-calendar": {
+      "types": "./dist/bs-calendar.d.ts",
+      "default": "./dist/bs-calendar.js"
+    },
+    "./period-grid": {
+      "types": "./dist/period-grid.d.ts",
+      "default": "./dist/period-grid.js"
+    },
+    "./phone-input": {
+      "types": "./dist/phone-input.d.ts",
+      "default": "./dist/phone-input.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@nepali-ui/core": "workspace:^",
+    "nepali-day-picker": "^0.3.0"
+  },
+  "peerDependencies": {
+    "@ui-sdk/core": "0.1.0-beta.20"
+  },
+  "devDependencies": {
+    "@ui-sdk/core": "0.1.0-beta.20",
+    "tsdown": "^0.23.7",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "keywords": [
+    "nepali",
+    "ui-sdk",
+    "headless",
+    "primitives",
+    "bikram-sambat",
+    "calendar"
+  ]
+}

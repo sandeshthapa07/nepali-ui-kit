@@ -151,6 +151,20 @@ function lookupFor(events: readonly CalendarEvent[] | undefined): EventLookup | 
   return lookup
 }
 
+// State values that aren't primitives must keep their identity until they change, or every sync
+// looks like a change to the parts. Labels are rebuilt from small inputs, so cache them by value.
+const labelCache = new Map<string, BsCalendarLabels>()
+function labelsFor(lang: Lang, overrides: Partial<BsCalendarLabels> | undefined): BsCalendarLabels {
+  const key = `${lang}|${overrides ? JSON.stringify(overrides) : ""}`
+  let labels = labelCache.get(key)
+  if (!labels) {
+    labels = { ...BS_CALENDAR_LABELS[lang], ...overrides }
+    if (labelCache.size > 32) labelCache.clear()
+    labelCache.set(key, labels)
+  }
+  return labels
+}
+
 function settings(options: BsCalendarOptions): Settings {
   const lang = options.lang ?? "ne"
   return {
@@ -169,7 +183,7 @@ function settings(options: BsCalendarOptions): Settings {
     disabled: options.disabled ?? false,
     readOnly: options.readOnly ?? false,
     deselectable: options.deselectable ?? false,
-    labels: { ...BS_CALENDAR_LABELS[lang], ...options.labels },
+    labels: labelsFor(lang, options.labels),
   }
 }
 

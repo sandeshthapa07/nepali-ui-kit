@@ -8,11 +8,11 @@ import {
   type RangePresetId,
   toIsoDate,
 } from "@nepali-ui/core"
+import type { BsCalendarOptions, BsDateRange } from "@nepali-ui/primitives"
 import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover"
 import type { PartProps } from "@ui-sdk/react/primitive"
 import * as React from "react"
 import { BsCalendar, type BsCalendarProps } from "../bs-calendar/bs-calendar"
-import type { BsCalendarOptions, BsDateRange } from "../bs-calendar/primitive"
 import { Part, useControllable } from "../internal"
 import { useNepaliUI } from "../provider"
 
