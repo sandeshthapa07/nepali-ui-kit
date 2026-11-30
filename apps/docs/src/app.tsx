@@ -6,7 +6,7 @@ import {
   parseAmount,
   toIsoDate,
 } from "@nepali-ui/core"
-import { getDistricts, localName, PROVINCES } from "@nepali-ui/data"
+import { type Address, formatAddress, getDistricts, localName, PROVINCES } from "@nepali-ui/data"
 import {
   BsCalendar,
   PhoneInput as HeadlessPhoneInput,
@@ -15,9 +15,14 @@ import {
 } from "@nepali-ui/react"
 import { NEPAL_HOLIDAYS } from "nepali-day-picker/holidays"
 import * as React from "react"
+import { AddressFields } from "@/registry/nepali-ui/address-fields"
 import { NepaliCalendar } from "@/registry/nepali-ui/nepali-calendar"
+import { NepaliDateInput } from "@/registry/nepali-ui/nepali-date-input"
 import { NepaliDatePicker } from "@/registry/nepali-ui/nepali-date-picker"
+import { NepaliDateRangePicker } from "@/registry/nepali-ui/nepali-date-range-picker"
+import { NPRCurrencyInput } from "@/registry/nepali-ui/npr-currency-input"
 import { PhoneInput } from "@/registry/nepali-ui/phone-input"
+import { ShippingBillingAddress } from "@/registry/nepali-ui/shipping-billing-address"
 
 const REGISTRY = "https://nepali-ui.dev/r"
 
@@ -81,6 +86,43 @@ export function App() {
           install={`npx shadcn@latest add ${REGISTRY}/phone-input.json`}
         >
           <PhoneDemo lang={lang} />
+        </Section>
+
+        <Section
+          title={t("मिति दायरा", "Date Range Picker")}
+          install={`npx shadcn@latest add ${REGISTRY}/nepali-date-range-picker.json`}
+        >
+          <RangeDemo />
+        </Section>
+
+        <Section
+          title={t("मिति टाइप गर्ने", "Date Input")}
+          install={`npx shadcn@latest add ${REGISTRY}/nepali-date-input.json`}
+        >
+          <DateInputDemo lang={lang} />
+        </Section>
+
+        <Section
+          title={t("रकम (रुपैयाँ)", "NPR Currency Input")}
+          install={`npx shadcn@latest add ${REGISTRY}/npr-currency-input.json`}
+        >
+          <div className="max-w-sm">
+            <NPRCurrencyInput name="amount" placeholder="0" defaultValue={150000} />
+          </div>
+        </Section>
+
+        <Section
+          title={t("ठेगाना", "Address Fields")}
+          install={`npx shadcn@latest add ${REGISTRY}/address-fields.json`}
+        >
+          <AddressDemo lang={lang} />
+        </Section>
+
+        <Section
+          title={t("ढुवानी र बिलिङ ठेगाना", "Shipping and Billing Address")}
+          install={`npx shadcn@latest add ${REGISTRY}/shipping-billing-address.json`}
+        >
+          <ShippingBillingAddress name="checkout" />
         </Section>
 
         <Section
@@ -239,6 +281,54 @@ function HelpersDemo({ lang }: { lang: Lang }) {
           ))}
         </select>
       </div>
+    </div>
+  )
+}
+
+function RangeDemo() {
+  const [range, setRange] = React.useState<{ from: Date; to: Date } | null>(null)
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <NepaliDateRangePicker
+        value={range}
+        onValueChange={setRange}
+        events={NEPAL_HOLIDAYS}
+        startName="from"
+        endName="to"
+      />
+      {range && (
+        <code className="text-sm text-muted-foreground">
+          {toIsoDate(range.from)} → {toIsoDate(range.to)}
+        </code>
+      )}
+    </div>
+  )
+}
+
+function DateInputDemo({ lang }: { lang: Lang }) {
+  const [value, setValue] = React.useState<Date | null>(null)
+  return (
+    <div className="flex max-w-sm flex-col gap-2">
+      <NepaliDateInput name="dob" max={new Date()} onValueChange={setValue} />
+      <span className="text-sm text-muted-foreground">
+        {value
+          ? `${formatBs(value, "full", { lang })} · AD ${toIsoDate(value)}`
+          : lang === "ne"
+            ? "२०८२०११२ वा 12 Baisakh 2082 टाइप गर्नुहोस्"
+            : "Type 20820112 or 12 Baisakh 2082"}
+      </span>
+    </div>
+  )
+}
+
+function AddressDemo({ lang }: { lang: Lang }) {
+  const [address, setAddress] = React.useState<Address | null>(null)
+  return (
+    <div className="flex flex-col gap-4">
+      <AddressFields name="address" onValueChange={setAddress} />
+      {address && (
+        <p className="text-sm text-muted-foreground">{formatAddress(address, { lang })}</p>
+      )}
     </div>
   )
 }

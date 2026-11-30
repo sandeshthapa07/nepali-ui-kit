@@ -25,3 +25,38 @@ describe("address data", () => {
     expect(getProvince(3)?.name.en).toBe("Bagmati")
   })
 })
+
+describe("formatAddress", async () => {
+  const { formatAddress } = await import("./index")
+  const address = {
+    provinceId: 3,
+    districtId: "kathmandu",
+    municipality: "Kathmandu",
+    ward: 26,
+    tole: "Thamel",
+    landmark: "Near Garden of Dreams",
+    postalCode: "44600",
+  }
+  test("English", () => {
+    expect(formatAddress(address, { lang: "en" })).toBe(
+      "Thamel, Kathmandu-26, Kathmandu, Bagmati (Near Garden of Dreams)",
+    )
+  })
+  test("Nepali digits and names, municipality from data", () => {
+    const localLevels = [
+      {
+        id: "kathmandu-metro",
+        districtId: "kathmandu",
+        type: "metropolitan" as const,
+        name: { ne: "काठमाडौं महानगरपालिका", en: "Kathmandu Metropolitan City" },
+        wards: 32,
+      },
+    ]
+    expect(
+      formatAddress(
+        { ...address, municipality: "kathmandu-metro", tole: "ठमेल", landmark: "" },
+        { localLevels, omitProvince: true },
+      ),
+    ).toBe("ठमेल, काठमाडौं महानगरपालिका-२६, काठमाडौं")
+  })
+})

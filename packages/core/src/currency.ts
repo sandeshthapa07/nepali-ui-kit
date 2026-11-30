@@ -61,3 +61,29 @@ export function parseAmount(text: string): number | null {
   const value = Number(cleaned)
   return Number.isFinite(value) ? value : null
 }
+
+export interface FormatAmountInputOptions {
+  grouping?: Grouping
+  /** Most digits after the point. Default `2`; `0` allows whole amounts only. */
+  decimals?: number
+  /** Script of the digits shown. Default: the script typed. */
+  digits?: Lang
+}
+
+/**
+ * Groups an amount while it's typed, keeping a trailing point and partial decimals:
+ * `"150000.5"` → `"1,50,000.5"`, `"१२३४"` → `"१,२३४"`. Drops anything that isn't part of a number.
+ */
+export function formatAmountInput(text: string, options: FormatAmountInputOptions = {}): string {
+  const { grouping = "lakh", decimals = 2 } = options
+  const script: Lang = options.digits ?? (/[०-९]/.test(text) ? "ne" : "en")
+  const ascii = toAsciiDigits(text).replace(/[^\d.-]/g, "")
+  const negative = ascii.startsWith("-")
+  const [wholeRaw = "", ...rest] = ascii.replace(/-/g, "").split(".")
+  const whole = wholeRaw.replace(/^0+(?=\d)/, "")
+  const hasPoint = decimals > 0 && rest.length > 0
+  const fraction = rest.join("").slice(0, decimals)
+  const body =
+    (whole ? groupDigits(whole, grouping) : hasPoint ? "0" : "") + (hasPoint ? `.${fraction}` : "")
+  return formatDigits((negative && body ? "-" : "") + body, script)
+}

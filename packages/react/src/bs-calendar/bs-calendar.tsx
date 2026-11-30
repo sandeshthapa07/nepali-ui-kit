@@ -12,6 +12,7 @@ import {
   type BsCalendarCell,
   type BsCalendarDayState,
   type BsCalendarOptions,
+  type BsDateRange,
   bsCalendar,
 } from "./primitive"
 
@@ -33,7 +34,14 @@ function useGrid(part: string): GridState {
   return grid
 }
 
-type RootState = { value: Date | null; month: string; disabled: boolean; readOnly: boolean }
+type RootState = {
+  value: Date | null
+  range: BsDateRange | null
+  picking: boolean
+  month: string
+  disabled: boolean
+  readOnly: boolean
+}
 
 export type BsCalendarProps = BsCalendarOptions &
   Omit<PartProps<"div", RootState>, "defaultValue" | "onChange">
@@ -53,6 +61,11 @@ export function BsCalendar({
   month,
   defaultMonth,
   onMonthChange,
+  mode,
+  range,
+  defaultRange,
+  onRangeChange,
+  maxDays,
   min,
   max,
   isDateDisabled,
@@ -78,6 +91,11 @@ export function BsCalendar({
     month,
     defaultMonth,
     onMonthChange,
+    mode,
+    range,
+    defaultRange,
+    onRangeChange,
+    maxDays,
     min,
     max,
     isDateDisabled,

@@ -24,8 +24,12 @@
         }
       ],
       "cssVars": {
-        "light": { "np-holiday": "oklch(0.577 0.245 27.325)" },
-        "dark": { "np-holiday": "oklch(0.704 0.191 22.216)" }
+        "light": {
+          "np-holiday": "oklch(0.577 0.245 27.325)"
+        },
+        "dark": {
+          "np-holiday": "oklch(0.704 0.191 22.216)"
+        }
       }
     },
     {
@@ -64,6 +68,106 @@
       "files": [
         {
           "path": "src/registry/nepali-ui/phone-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "nepali-date-range-picker",
+      "type": "registry:ui",
+      "title": "Nepali Date Range Picker",
+      "description": "A BS range picker with presets for BS months and Nepal's fiscal year, and hidden inputs for forms.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20",
+        "nepali-day-picker",
+        "lucide-react"
+      ],
+      "registryDependencies": ["utils", "https://nepali-ui.dev/r/nepali-calendar.json"],
+      "files": [
+        {
+          "path": "src/registry/nepali-ui/nepali-date-range-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "nepali-date-input",
+      "type": "registry:ui",
+      "title": "Nepali Date Input",
+      "description": "A BS date text field that groups digits as you type and accepts Nepali or English digits and month names.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20",
+        "nepali-day-picker"
+      ],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/registry/nepali-ui/nepali-date-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "npr-currency-input",
+      "type": "registry:ui",
+      "title": "NPR Currency Input",
+      "description": "A rupee field grouped in lakhs and crores as you type, with the amount in words.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20"
+      ],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/registry/nepali-ui/npr-currency-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "address-fields",
+      "type": "registry:ui",
+      "title": "Address Fields",
+      "description": "Province, district, municipality and ward that cascade, with tole and landmark, in Nepali or English.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20",
+        "@nepali-ui/data"
+      ],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/registry/nepali-ui/address-fields.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shipping-billing-address",
+      "type": "registry:ui",
+      "title": "Shipping and Billing Address",
+      "description": "Checkout addresses: shipping, a same-as-shipping checkbox, and billing.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20",
+        "@nepali-ui/data"
+      ],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/registry/nepali-ui/shipping-billing-address.tsx",
           "type": "registry:ui"
         }
       ]

@@ -26,6 +26,22 @@
       "types": "./dist/provider.d.ts",
       "default": "./dist/provider.js"
     },
+    "./address": {
+      "types": "./dist/address/index.d.ts",
+      "default": "./dist/address/index.js"
+    },
+    "./currency-input": {
+      "types": "./dist/currency-input/index.d.ts",
+      "default": "./dist/currency-input/index.js"
+    },
+    "./date-input": {
+      "types": "./dist/date-input/index.d.ts",
+      "default": "./dist/date-input/index.js"
+    },
+    "./date-range-picker": {
+      "types": "./dist/date-range-picker/index.d.ts",
+      "default": "./dist/date-range-picker/index.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -39,6 +55,7 @@
   },
   "dependencies": {
     "@nepali-ui/core": "workspace:^",
+    "@nepali-ui/data": "workspace:^",
     "nepali-day-picker": "^0.3.0"
   },
   "peerDependencies": {

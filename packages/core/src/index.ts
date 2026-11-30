@@ -2,7 +2,9 @@
 // nepali-day-picker, so there is one source of truth for Bikram Sambat dates.
 export * from "nepali-day-picker"
 export {
+  type FormatAmountInputOptions,
   type FormatNprOptions,
+  formatAmountInput,
   formatNpr,
   type Grouping,
   groupDigits,
@@ -11,9 +13,12 @@ export {
 export {
   addBsMonths,
   addDays,
+  BS_INPUT_PATTERNS,
   type BsMonth,
   bsMonthOf,
   fromIsoDate,
+  maskBsDate,
+  parseBsInput,
   parseBsMonthKey,
   startOfBsMonth,
   toBsMonthKey,
@@ -30,6 +35,14 @@ export {
   type PhoneType,
   parsePhone,
 } from "./phone"
+export {
+  type DateRange,
+  DEFAULT_RANGE_PRESETS,
+  getRangePresets,
+  type RangePreset,
+  type RangePresetId,
+  rangeForPreset,
+} from "./presets"
 export {
   type AmountInWordsOptions,
   amountInWords,

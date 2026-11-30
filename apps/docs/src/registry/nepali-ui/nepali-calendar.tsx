@@ -60,17 +60,25 @@ export function NepaliCalendar({ className, showAdDates = false, ...props }: Nep
           {(cell) => (
             <BsCalendarDay
               value={cell.key}
-              className={cn(
-                "relative size-9 cursor-pointer rounded-md p-0 text-center text-sm outline-none",
-                showAdDates && "h-11",
-                "hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring",
-                "data-saturday:text-(--np-holiday) data-holiday:text-(--np-holiday)",
-                "data-today:font-bold data-today:ring-1 data-today:ring-primary data-today:ring-inset",
-                "data-outside:text-muted-foreground data-outside:opacity-50",
-                "data-disabled:cursor-not-allowed data-disabled:opacity-35 data-disabled:hover:bg-transparent",
-                "data-selected:bg-primary data-selected:text-primary-foreground data-selected:hover:bg-primary",
-                "data-event:after:absolute data-event:after:bottom-1 data-event:after:left-1/2 data-event:after:size-1 data-event:after:-translate-x-1/2 data-event:after:rounded-full data-event:after:bg-current",
-              )}
+              className={(day) =>
+                cn(
+                  "relative size-9 cursor-pointer rounded-md p-0 text-center text-sm outline-none",
+                  showAdDates && "h-11",
+                  "hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring",
+                  "data-saturday:text-(--np-holiday) data-holiday:text-(--np-holiday)",
+                  "data-today:font-bold data-today:ring-1 data-today:ring-primary data-today:ring-inset",
+                  "data-outside:text-muted-foreground data-outside:opacity-50",
+                  "data-disabled:cursor-not-allowed data-disabled:opacity-35 data-disabled:hover:bg-transparent",
+                  "data-event:after:absolute data-event:after:bottom-1 data-event:after:left-1/2 data-event:after:size-1 data-event:after:-translate-x-1/2 data-event:after:rounded-full data-event:after:bg-current",
+                  // A range's middle days get a tint; its ends and a single pick get the full color.
+                  day.inRange
+                    ? "rounded-none bg-primary/15 text-foreground hover:bg-primary/25"
+                    : day.selected && "bg-primary text-primary-foreground hover:bg-primary",
+                  day.rangeStart && !day.rangeEnd && "rounded-e-none",
+                  day.rangeEnd && !day.rangeStart && "rounded-s-none",
+                  day.preview && day.selected && "opacity-80",
+                )
+              }
             >
               {(day) => (
                 <span className="flex flex-col items-center leading-none">

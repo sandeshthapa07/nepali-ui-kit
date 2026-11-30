@@ -118,6 +118,9 @@ importers:
       '@nepali-ui/core':
         specifier: workspace:^
         version: link:../core
+      '@nepali-ui/data':
+        specifier: workspace:^
+        version: link:../data
       nepali-day-picker:
         specifier: ^0.3.0
         version: 0.3.0(react@19.3.1)

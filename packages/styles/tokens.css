@@ -19,6 +19,7 @@
   --np-holiday: #dc2626;
   --np-saturday: #dc2626;
   --np-today: #c8102e;
+  --np-range: #fde2e6;
   --np-event: currentColor;
 
   --np-valid: #16a34a;
@@ -40,6 +41,7 @@
     --np-holiday: #f87171;
     --np-saturday: #f87171;
     --np-today: #fb7185;
+    --np-range: #4c1d24;
     --np-valid: #4ade80;
     --np-invalid: #f87171;
   }
@@ -58,6 +60,7 @@
   --np-holiday: #f87171;
   --np-saturday: #f87171;
   --np-today: #fb7185;
+  --np-range: #4c1d24;
   --np-valid: #4ade80;
   --np-invalid: #f87171;
 }

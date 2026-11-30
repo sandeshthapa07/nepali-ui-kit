@@ -30,6 +30,9 @@ import {
 import { type CalendarEvent, createEventLookup, type EventLookup } from "nepali-day-picker/holidays"
 
 export type BsCalendarValueChangeReason = "item-press" | "imperative"
+
+/** A range of days, both ends included. */
+export type BsDateRange = { from: Date; to: Date }
 export type BsCalendarMonthChangeReason =
   | "previous-press"
   | "next-press"
@@ -52,6 +55,8 @@ export const BS_CALENDAR_LABELS: Readonly<Record<Lang, BsCalendarLabels>> = {
 }
 
 export type BsCalendarOptions = {
+  /** `"single"` (default) picks one day into `value`; `"range"` picks two ends into `range`. */
+  mode?: "single" | "range"
   /** The selected day, a plain `Date`. `null` for none. Pass it to control the calendar. */
   value?: Date | null
   /** The selected day to start with, when uncontrolled. */
@@ -62,6 +67,16 @@ export type BsCalendarOptions = {
   /** The BS month to show first. Defaults to the selected day's month, else today's. */
   defaultMonth?: string
   onMonthChange?: (month: string, details: ChangeDetails<BsCalendarMonthChangeReason>) => void
+  /** The picked range, in `mode="range"`. Pass it to control the calendar. */
+  range?: BsDateRange | null
+  defaultRange?: BsDateRange | null
+  /** Runs once both ends are picked. */
+  onRangeChange?: (
+    range: BsDateRange | null,
+    details: ChangeDetails<BsCalendarValueChangeReason>,
+  ) => void
+  /** Longest range in days, both ends counted. Days past it can't be the second end. */
+  maxDays?: number
   /** Earliest day that can be picked. */
   min?: Date
   /** Latest day that can be picked. */
@@ -91,6 +106,8 @@ export type BsCalendarOptions = {
 }
 
 type Settings = {
+  mode: "single" | "range"
+  maxDays: number | null
   min: string | null
   max: string | null
   isDateDisabled: ((date: Date) => boolean) | null
@@ -109,6 +126,11 @@ type Settings = {
 
 export type BsCalendarState = Settings & {
   value: Date | null
+  range: BsDateRange | null
+  /** The first end of a range being picked, as AD `"YYYY-MM-DD"`. */
+  anchor: string | null
+  /** The day under the pointer or focus while a range is being picked. */
+  hover: string | null
   month: string
   focused: string | null
 }
@@ -131,6 +153,8 @@ function lookupFor(events: readonly CalendarEvent[] | undefined): EventLookup | 
 function settings(options: BsCalendarOptions): Settings {
   const lang = options.lang ?? "ne"
   return {
+    mode: options.mode ?? "single",
+    maxDays: options.maxDays ?? null,
     min: options.min ? toIsoDate(options.min) : null,
     max: options.max ? toIsoDate(options.max) : null,
     isDateDisabled: options.isDateDisabled ?? null,
@@ -219,8 +243,18 @@ function outOfBounds(state: BsCalendarState, iso: string): boolean {
   return (state.min !== null && iso < state.min) || (state.max !== null && iso > state.max)
 }
 
+function daysBetween(a: string, b: string): number {
+  const from = fromIsoDate(a)
+  const to = fromIsoDate(b)
+  if (!from || !to) return 0
+  return Math.round((to.getTime() - from.getTime()) / 86_400_000)
+}
+
 function blocked(state: BsCalendarState, iso: string): boolean {
   if (outOfBounds(state, iso)) return true
+  if (state.anchor !== null && state.maxDays !== null) {
+    if (Math.abs(daysBetween(state.anchor, iso)) + 1 > state.maxDays) return true
+  }
   const cell = gridOf(state).cells.get(iso)
   if (cell && !cell.inRange) return true
   const date = fromIsoDate(iso)
@@ -236,10 +270,27 @@ function valueKey(state: BsCalendarState): string | null {
   return state.value ? toIsoDate(state.value) : null
 }
 
+/** The range shown: the one being picked, else the picked one, as ordered AD keys. */
+function shownRange(state: BsCalendarState): [string, string] | null {
+  if (state.mode !== "range") return null
+  if (state.anchor !== null) {
+    const other = state.hover ?? state.anchor
+    return state.anchor <= other ? [state.anchor, other] : [other, state.anchor]
+  }
+  if (!state.range) return null
+  return [toIsoDate(state.range.from), toIsoDate(state.range.to)]
+}
+
+function isSelected(state: BsCalendarState, iso: string): boolean {
+  const range = shownRange(state)
+  if (state.mode === "range") return range !== null && iso >= range[0] && iso <= range[1]
+  return valueKey(state) === iso
+}
+
 /** The day that takes the tab stop before focus has been in the grid. */
 function preferredDay(state: BsCalendarState): string {
   const grid = gridOf(state)
-  const selected = valueKey(state)
+  const selected = state.mode === "range" ? (shownRange(state)?.[0] ?? null) : valueKey(state)
   if (selected && grid.cells.get(selected)?.outside === false) return selected
   for (const row of grid.rows) {
     for (const cell of row) if (cell.today && !cell.outside) return cell.key
@@ -325,6 +376,7 @@ function names(state: BsCalendarState) {
 }
 
 export function dayState(state: BsCalendarState, iso: string) {
+  const range = shownRange(state)
   const cell = gridOf(state).cells.get(iso)
   const date = cell?.date ?? fromIsoDate(iso) ?? new Date(Number.NaN)
   const bs = cell?.bs ?? { year: 0, month: 0, day: 0 }
@@ -337,7 +389,12 @@ export function dayState(state: BsCalendarState, iso: string) {
     label: formatDigits(bs.day, state.digits),
     /** The AD day of the month, in the calendar's digits, for a second line. */
     adLabel: formatDigits(date.getDate(), state.digits),
-    selected: valueKey(state) === iso,
+    selected: isSelected(state, iso),
+    rangeStart: range !== null && range[0] === iso,
+    rangeEnd: range !== null && range[1] === iso,
+    inRange: range !== null && iso > range[0] && iso < range[1],
+    /** The range is still being picked: the pointer or focus is on its other end. */
+    preview: state.anchor !== null,
     today: !!cell?.today,
     outside: !cell || cell.outside,
     saturday: !!cell?.saturday,
@@ -394,6 +451,11 @@ export const bsCalendar = definePrimitive({
     max: "value",
     isDateDisabled: "value",
     events: "value",
+    mode: "string",
+    range: "value",
+    defaultRange: "value",
+    onRangeChange: "callback",
+    maxDays: "number",
     lang: "string",
     digits: "string",
     weekStartsOn: "number",
@@ -405,19 +467,24 @@ export const bsCalendar = definePrimitive({
     deselectable: "boolean",
     labels: "value",
   },
-  controlled: ["value", "month"],
+  controlled: ["value", "month", "range"],
   state: (options: BsCalendarOptions): BsCalendarState => {
     const value = options.value ?? options.defaultValue ?? null
+    const range = options.range ?? options.defaultRange ?? null
     return {
       ...settings(options),
       value,
-      month: initialMonth(options, value),
+      range,
+      anchor: null,
+      hover: null,
+      month: initialMonth(options, options.mode === "range" ? (range?.from ?? null) : value),
       focused: null,
     }
   },
   sync: (options) => ({
     ...settings(options),
     ...(options.value === undefined ? {} : { value: options.value }),
+    ...(options.range === undefined ? {} : { range: options.range }),
     ...(parseBsMonthKey(options.month ?? "")
       ? { month: toBsMonthKey(clampMonth(parseBsMonthKey(options.month ?? "") as BsMonth)) }
       : {}),
@@ -463,9 +530,28 @@ export const bsCalendar = definePrimitive({
       return change("value", value, { reason, event })
     }
 
+    function pickRange(iso: string, event?: Event) {
+      const state = store.get()
+      if (state.anchor === null) {
+        store.set({ anchor: iso, hover: iso })
+        return
+      }
+      const [from, to] = state.anchor <= iso ? [state.anchor, iso] : [iso, state.anchor]
+      store.set({ anchor: null, hover: null })
+      const fromDate = fromIsoDate(from)
+      const toDate = fromIsoDate(to)
+      if (fromDate && toDate) {
+        change("range", { from: fromDate, to: toDate }, { reason: "item-press", event })
+      }
+    }
+
     function pick(iso: string, event?: Event) {
       const state = store.get()
       if (isOff(state) || state.readOnly || blocked(state, iso)) return
+      if (state.mode === "range") {
+        pickRange(iso, event)
+        return
+      }
       if (state.deselectable && valueKey(state) === iso) {
         setValue(null, "item-press", event)
         return
@@ -478,6 +564,11 @@ export const bsCalendar = definePrimitive({
       roving,
       getValue: () => store.get().value,
       setValue: (value: Date | null) => setValue(value, "imperative"),
+      getRange: () => store.get().range,
+      setRange: (range: BsDateRange | null) => {
+        store.set({ anchor: null, hover: null })
+        return change("range", range, { reason: "imperative" })
+      },
       getMonth: () => store.get().month,
       setMonth: (month: string) => setMonth(month, "imperative"),
       previous: () => {
@@ -538,9 +629,18 @@ export const bsCalendar = definePrimitive({
             pick(iso, event)
             return
           }
+          if (event.key === "Escape" && store.get().anchor !== null) {
+            event.preventDefault()
+            store.set({ anchor: null, hover: null })
+            return
+          }
           const moved = roving.keydown(event, el)
           if (!moved || moved.key === moved.from) return
+          if (store.get().anchor !== null) store.set({ hover: moved.key })
           reveal(moved.key, "list-navigation", event)
+        },
+        hover(iso: string) {
+          if (store.get().anchor !== null) store.set({ hover: iso })
         },
         bindRoot() {
           if (context.options().today === undefined) {
@@ -552,15 +652,29 @@ export const bsCalendar = definePrimitive({
     }
   },
   slots: (slot) => ({
-    root: slot<{}, { value: Date | null; month: string; disabled: boolean; readOnly: boolean }>({
+    root: slot<
+      {},
+      {
+        value: Date | null
+        range: BsDateRange | null
+        picking: boolean
+        month: string
+        disabled: boolean
+        readOnly: boolean
+      }
+    >({
       state: (state) => ({
         value: state.value,
+        range: state.range,
+        picking: state.anchor !== null,
         month: state.month,
         disabled: isOff(state),
         readOnly: state.readOnly,
       }),
       attrs: (state) => ({
         lang: state.lang,
+        "data-mode": state.mode,
+        "data-picking": state.anchor !== null ? "" : undefined,
         "data-disabled": isOff(state) ? "" : undefined,
         "data-readonly": state.readOnly ? "" : undefined,
       }),
@@ -649,6 +763,7 @@ export const bsCalendar = definePrimitive({
         "aria-label": headingLabel(state),
         "aria-readonly": state.readOnly ? "true" : undefined,
         "aria-disabled": isOff(state) ? "true" : undefined,
+        "aria-multiselectable": state.mode === "range" ? "true" : undefined,
         "data-disabled": isOff(state) ? "" : undefined,
       }),
     }),
@@ -705,6 +820,10 @@ export const bsCalendar = definePrimitive({
           "data-saturday": day.saturday ? "" : undefined,
           "data-holiday": day.holiday ? "" : undefined,
           "data-event": day.events.length > 0 ? "" : undefined,
+          "data-range-start": day.rangeStart ? "" : undefined,
+          "data-range-end": day.rangeEnd ? "" : undefined,
+          "data-range-middle": day.inRange ? "" : undefined,
+          "data-preview": day.preview && day.selected ? "" : undefined,
         }
       },
       press: ({ api, props, el }, event) => api.internal.press(props.value, event, el ?? undefined),
@@ -712,6 +831,7 @@ export const bsCalendar = definePrimitive({
         keydown: (event, { api, el, props }) => {
           if (el) api.internal.keydown(event as KeyboardEvent, el, props.value)
         },
+        pointerenter: (_event, { api, props }) => api.internal.hover(props.value),
         mousedown: (event, { store, props }) => {
           // A press on a day past min or max changes nothing; keep focus where it was.
           if (outOfBounds(store.get(), props.value)) event.preventDefault()

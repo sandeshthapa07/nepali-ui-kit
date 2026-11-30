@@ -1,4 +1,5 @@
-import { adToBs, type BsDate, bsToAd } from "nepali-day-picker"
+import { adToBs, type BsDate, bsToAd, parseBs } from "nepali-day-picker"
+import { formatDigits, hasNepaliDigits, type Lang, toAsciiDigits } from "./digits"
 
 /** A Date's local calendar day as `"YYYY-MM-DD"`, the key the calendar uses for each day. */
 export function toIsoDate(date: Date): string {
@@ -52,4 +53,38 @@ export function addDays(date: Date, days: number): Date {
 /** The first day of a BS month, as a local-midnight Date. */
 export function startOfBsMonth(month: BsMonth): Date {
   return bsToAd(month.year, month.month, 1)
+}
+
+/**
+ * Formats BS date digits as they are typed: `"20820112"` → `"2082-01-12"`. Keeps the script of
+ * the digits typed (Nepali stays Nepali) unless `digits` says otherwise.
+ */
+export function maskBsDate(text: string, digits?: Lang): string {
+  const script: Lang = digits ?? (hasNepaliDigits(text) ? "ne" : "en")
+  const raw = toAsciiDigits(text).replace(/\D/g, "").slice(0, 8)
+  const parts = [raw.slice(0, 4), raw.slice(4, 6), raw.slice(6, 8)].filter(Boolean)
+  // A separator the person typed right after a complete part stays, so "2082-" doesn't lose its dash.
+  const trailing = /[-/.\s]$/.test(text) && (raw.length === 4 || raw.length === 6) ? "-" : ""
+  return formatDigits(parts.join("-") + trailing, script)
+}
+
+/** BS date patterns `parseBsInput` tries, in order. */
+export const BS_INPUT_PATTERNS = [
+  "YYYY-MM-DD",
+  "YYYY/MM/DD",
+  "YYYY.MM.DD",
+  "DD/MM/YYYY",
+  "DD-MM-YYYY",
+  "D MMMM YYYY",
+  "D MMM YYYY",
+] as const
+
+/** Reads a BS date someone typed, in any of `BS_INPUT_PATTERNS` and either script. `null` if it isn't one. */
+export function parseBsInput(
+  text: string,
+  patterns: readonly string[] = BS_INPUT_PATTERNS,
+): Date | null {
+  const trimmed = text.trim()
+  if (!trimmed) return null
+  return parseBs(trimmed, [...patterns] as Parameters<typeof parseBs>[1])
 }

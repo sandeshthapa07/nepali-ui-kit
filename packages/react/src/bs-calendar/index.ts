@@ -24,5 +24,6 @@ export {
   type BsCalendarOptions,
   type BsCalendarState,
   type BsCalendarValueChangeReason,
+  type BsDateRange,
   bsCalendar,
 } from "./primitive"
