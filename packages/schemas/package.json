@@ -3,6 +3,14 @@
   "version": "0.0.0",
   "description": "Standard Schema validators for Nepali form values: phone, PAN, NID, BS dates, NPR amounts and addresses. Work with react-hook-form, TanStack Form and any Standard Schema consumer.",
   "license": "MIT",
+  "author": "Sandesh Thapa",
+  "homepage": "https://sandeshthapa07.github.io/nepali-ui-kit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sandeshthapa07/nepali-ui-kit.git",
+    "directory": "packages/schemas"
+  },
+  "bugs": "https://github.com/sandeshthapa07/nepali-ui-kit/issues",
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -29,6 +37,9 @@
     "tsdown": "^0.23.7",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "keywords": [
     "nepali",

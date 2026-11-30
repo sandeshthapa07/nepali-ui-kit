@@ -3,6 +3,14 @@
   "version": "0.0.0",
   "description": "Framework-free helpers for Nepali UIs: digits, NPR and lakh/crore formatting, amounts in words, phone numbers and BS dates.",
   "license": "MIT",
+  "author": "Sandesh Thapa",
+  "homepage": "https://sandeshthapa07.github.io/nepali-ui-kit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sandeshthapa07/nepali-ui-kit.git",
+    "directory": "packages/core"
+  },
+  "bugs": "https://github.com/sandeshthapa07/nepali-ui-kit/issues",
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -28,6 +36,9 @@
     "tsdown": "^0.23.7",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "keywords": [
     "nepali",

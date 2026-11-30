@@ -3,6 +3,14 @@
   "version": "0.0.0",
   "description": "Headless Nepali Vue components on ui-sdk: BS calendar, month picker, period grid and phone input. Same data-slots as @nepali-ui/react, so @nepali-ui/styles works as is.",
   "license": "MIT",
+  "author": "Sandesh Thapa",
+  "homepage": "https://sandeshthapa07.github.io/nepali-ui-kit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sandeshthapa07/nepali-ui-kit.git",
+    "directory": "packages/vue"
+  },
+  "bugs": "https://github.com/sandeshthapa07/nepali-ui-kit/issues",
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -43,6 +51,9 @@
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
     "vue": "^3.5.46"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "keywords": [
     "nepali",

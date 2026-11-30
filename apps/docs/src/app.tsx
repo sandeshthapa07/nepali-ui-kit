@@ -33,7 +33,7 @@ import { BsMonthPicker, FiscalYearPicker } from "@/registry/nepali-ui/period-pic
 import { PhoneInput } from "@/registry/nepali-ui/phone-input"
 import { ShippingBillingAddress } from "@/registry/nepali-ui/shipping-billing-address"
 
-const REGISTRY = "https://nepali-ui.dev/r"
+const REGISTRY = "https://sandeshthapa07.github.io/nepali-ui-kit/r"
 
 export function App() {
   const [lang, setLang] = React.useState<Lang>("ne")

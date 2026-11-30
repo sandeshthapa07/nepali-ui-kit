@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nepali-ui",
-  "homepage": "https://nepali-ui.dev",
+  "homepage": "https://sandeshthapa07.github.io/nepali-ui-kit",
   "items": [
     {
       "name": "nepali-calendar",
@@ -45,7 +45,10 @@
         "@ui-sdk/react@0.1.0-beta.20",
         "lucide-react"
       ],
-      "registryDependencies": ["utils", "https://nepali-ui.dev/r/nepali-calendar.json"],
+      "registryDependencies": [
+        "utils",
+        "https://sandeshthapa07.github.io/nepali-ui-kit/r/nepali-calendar.json"
+      ],
       "files": [
         {
           "path": "src/registry/nepali-ui/nepali-date-picker.tsx",
@@ -85,7 +88,10 @@
         "nepali-day-picker",
         "lucide-react"
       ],
-      "registryDependencies": ["utils", "https://nepali-ui.dev/r/nepali-calendar.json"],
+      "registryDependencies": [
+        "utils",
+        "https://sandeshthapa07.github.io/nepali-ui-kit/r/nepali-calendar.json"
+      ],
       "files": [
         {
           "path": "src/registry/nepali-ui/nepali-date-range-picker.tsx",
@@ -315,10 +321,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "https://nepali-ui.dev/r/phone-input.json",
-        "https://nepali-ui.dev/r/shipping-billing-address.json",
-        "https://nepali-ui.dev/r/delivery-slot-picker.json",
-        "https://nepali-ui.dev/r/payment-method-select.json"
+        "https://sandeshthapa07.github.io/nepali-ui-kit/r/phone-input.json",
+        "https://sandeshthapa07.github.io/nepali-ui-kit/r/shipping-billing-address.json",
+        "https://sandeshthapa07.github.io/nepali-ui-kit/r/delivery-slot-picker.json",
+        "https://sandeshthapa07.github.io/nepali-ui-kit/r/payment-method-select.json"
       ],
       "files": [
         {
@@ -342,11 +348,11 @@
       ],
       "registryDependencies": [
         "utils",
-        "https://nepali-ui.dev/r/phone-input.json",
-        "https://nepali-ui.dev/r/address-fields.json",
-        "https://nepali-ui.dev/r/nepali-date-input.json",
-        "https://nepali-ui.dev/r/nepali-id-input.json",
-        "https://nepali-ui.dev/r/nepali-text-input.json"
+        "https://sandeshthapa07.github.io/nepali-ui-kit/r/phone-input.json",
+        "https://sandeshthapa07.github.io/nepali-ui-kit/r/address-fields.json",
+        "https://sandeshthapa07.github.io/nepali-ui-kit/r/nepali-date-input.json",
+        "https://sandeshthapa07.github.io/nepali-ui-kit/r/nepali-id-input.json",
+        "https://sandeshthapa07.github.io/nepali-ui-kit/r/nepali-text-input.json"
       ],
       "files": [
         {

@@ -3,6 +3,14 @@
   "version": "0.0.0",
   "description": "Design tokens and a plain-CSS theme for @nepali-ui/react, styled by data-slot so your own CSS always wins.",
   "license": "MIT",
+  "author": "Sandesh Thapa",
+  "homepage": "https://sandeshthapa07.github.io/nepali-ui-kit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sandeshthapa07/nepali-ui-kit.git",
+    "directory": "packages/styles"
+  },
+  "bugs": "https://github.com/sandeshthapa07/nepali-ui-kit/issues",
   "sideEffects": [
     "*.css"
   ],
@@ -15,6 +23,9 @@
     "tokens.css",
     "theme.css"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "keywords": [
     "nepali",
     "css",
