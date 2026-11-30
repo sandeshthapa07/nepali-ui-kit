@@ -1,6 +1,6 @@
 {
   "name": "@nepali-ui/svelte",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Headless Nepali Svelte 5 components on ui-sdk: BS calendar, date and range pickers, period pickers, phone, date, currency, ID and romanized text inputs, address and checkout fields. Same data-slots as @nepali-ui/react, so @nepali-ui/styles works as is.",
   "license": "MIT",
   "author": "Sandesh Thapa",

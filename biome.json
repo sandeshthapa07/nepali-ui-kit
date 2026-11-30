@@ -9,7 +9,8 @@
       "!**/.turbo",
       "!**/.svelte-kit",
       "!**/src/local-levels/province-*.ts",
-      "!**/sources"
+      "!**/sources",
+      "!**/.changeset"
     ]
   },
   "formatter": {

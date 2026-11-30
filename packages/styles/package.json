@@ -1,6 +1,6 @@
 {
   "name": "@nepali-ui/styles",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Design tokens and a plain-CSS theme for @nepali-ui/react, styled by data-slot so your own CSS always wins.",
   "license": "MIT",
   "author": "Sandesh Thapa",

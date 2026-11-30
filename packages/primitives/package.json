@@ -1,6 +1,6 @@
 {
   "name": "@nepali-ui/primitives",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Framework-free logic for Nepali components: ui-sdk primitives (BS calendar, period grid, phone input) and the field logic (dates, amounts, IDs, romanized typing, addresses, delivery) shared by the React, Vue and Svelte packages.",
   "license": "MIT",
   "author": "Sandesh Thapa",

@@ -1,6 +1,6 @@
 {
   "name": "@nepali-ui/vue",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Headless Nepali Vue components on ui-sdk: BS calendar, month picker, period grid and phone input. Same data-slots as @nepali-ui/react, so @nepali-ui/styles works as is.",
   "license": "MIT",
   "author": "Sandesh Thapa",

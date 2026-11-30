@@ -1,6 +1,6 @@
 {
   "name": "@nepali-ui/data",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Nepal's provinces, districts and 753 local levels with ward counts, in Nepali and English, with stable ids, for address forms. Local levels load per province.",
   "license": "MIT",
   "author": "Sandesh Thapa",

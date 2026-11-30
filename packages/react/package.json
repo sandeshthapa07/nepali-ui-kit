@@ -1,6 +1,6 @@
 {
   "name": "@nepali-ui/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Headless, customizable Nepali React components built on ui-sdk: BS calendar and date picker, phone input and more.",
   "license": "MIT",
   "author": "Sandesh Thapa",
