@@ -44,6 +44,7 @@ export {
   type RangePresetId,
   rangeForPreset,
 } from "./presets"
+export { isRomanKey, type TransliterateOptions, transliterate } from "./transliterate"
 export {
   type AmountInWordsOptions,
   amountInWords,

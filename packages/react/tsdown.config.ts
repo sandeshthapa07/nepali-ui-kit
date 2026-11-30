@@ -4,6 +4,8 @@ export default defineConfig({
   entry: {
     index: "src/index.ts",
     "address/index": "src/address/index.ts",
+    "checkout/index": "src/checkout/index.ts",
+    "text-input/index": "src/text-input/index.ts",
     "currency-input/index": "src/currency-input/index.ts",
     "date-input/index": "src/date-input/index.ts",
     "date-range-picker/index": "src/date-range-picker/index.ts",

@@ -96,26 +96,31 @@ pnpm changeset       # record a release note
 
 ## Components
 
-| Component                                                                                                | Entry                                | Highlights                                                                           |
-| -------------------------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------ |
-| `BsCalendar`                                                                                             | `@nepali-ui/react/bs-calendar`       | Single or range mode, holidays, `maxDays`, month/year selects, BS keyboard paging    |
-| `NepaliDatePicker`                                                                                       | `@nepali-ui/react/date-picker`       | ui-sdk Popover, hidden AD input, `renderCalendar` for a styled calendar              |
-| `NepaliDateRangePicker`                                                                                  | `@nepali-ui/react/date-range-picker` | Presets: today, last 7/30 days, this/last BS month, this/last fiscal year            |
-| `NepaliDateInput`                                                                                        | `@nepali-ui/react/date-input`        | `20820112` → `2082-01-12` as typed, Nepali digits and month names                    |
-| `PhoneInput`                                                                                             | `@nepali-ui/react/phone-input`       | +977, operator badge, mobile/landline rules                                          |
-| `NPRCurrencyInput`, `NPRAmount`                                                                          | `@nepali-ui/react/currency-input`    | Lakh/crore grouping while typing, amount in words                                    |
-| `AddressFields`                                                                                          | `@nepali-ui/react/address`           | Province → district → municipality → ward cascade, `filter`, pluggable `localLevels` |
-| `ShippingBillingAddress`                                                                                 | `@nepali-ui/react/address`           | Same-as-shipping checkbox; billing mirrors shipping until unchecked                  |
-| `BsMonthPicker`, `BsYearPicker`, `FiscalYearPicker`                                                      | `@nepali-ui/react/period-picker`     | Paged grids, current period marked, arrow keys; `PeriodGrid` for your own periods    |
-| `BsCalendarHeading` `adLabel`, `BsCalendarEvents`                                                        | `@nepali-ui/react/bs-calendar`       | Dual BS/AD headings and the month's holiday list (holiday calendar)                  |
-| `AmountInWords`                                                                                          | `@nepali-ui/react/currency-input`    | Rupees and paisa in Nepali or English words                                          |
-| `NepaliIdInput` and `PANInput`, `VATInput`, `CitizenshipNumberInput`, `NationalIdInput`, `PassportInput` | `@nepali-ui/react/id-input`          | Cleans, formats and checks as typed; rules overridable                               |
+| Component                                                                                                | Entry                                | Highlights                                                                                |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `BsCalendar`                                                                                             | `@nepali-ui/react/bs-calendar`       | Single or range mode, holidays, `maxDays`, month/year selects, BS keyboard paging         |
+| `NepaliDatePicker`                                                                                       | `@nepali-ui/react/date-picker`       | ui-sdk Popover, hidden AD input, `renderCalendar` for a styled calendar                   |
+| `NepaliDateRangePicker`                                                                                  | `@nepali-ui/react/date-range-picker` | Presets: today, last 7/30 days, this/last BS month, this/last fiscal year                 |
+| `NepaliDateInput`                                                                                        | `@nepali-ui/react/date-input`        | `20820112` → `2082-01-12` as typed, Nepali digits and month names                         |
+| `PhoneInput`                                                                                             | `@nepali-ui/react/phone-input`       | +977, operator badge, mobile/landline rules                                               |
+| `NPRCurrencyInput`, `NPRAmount`                                                                          | `@nepali-ui/react/currency-input`    | Lakh/crore grouping while typing, amount in words                                         |
+| `AddressFields`                                                                                          | `@nepali-ui/react/address`           | Province → district → municipality → ward cascade, `filter`, pluggable `localLevels`      |
+| `ShippingBillingAddress`                                                                                 | `@nepali-ui/react/address`           | Same-as-shipping checkbox; billing mirrors shipping until unchecked                       |
+| `BsMonthPicker`, `BsYearPicker`, `FiscalYearPicker`                                                      | `@nepali-ui/react/period-picker`     | Paged grids, current period marked, arrow keys; `PeriodGrid` for your own periods         |
+| `BsCalendarHeading` `adLabel`, `BsCalendarEvents`                                                        | `@nepali-ui/react/bs-calendar`       | Dual BS/AD headings and the month's holiday list (holiday calendar)                       |
+| `AmountInWords`                                                                                          | `@nepali-ui/react/currency-input`    | Rupees and paisa in Nepali or English words                                               |
+| `NepaliIdInput` and `PANInput`, `VATInput`, `CitizenshipNumberInput`, `NationalIdInput`, `PassportInput` | `@nepali-ui/react/id-input`          | Cleans, formats and checks as typed; rules overridable                                    |
+| `NepaliTextInput`, `NepaliTextarea`, `useRomanTyping`                                                    | `@nepali-ui/react/text-input`        | Romanized typing → Devanagari (`namaste` → नमस्ते); Ctrl+Space toggles                      |
+| `PaymentMethodSelect`                                                                                    | `@nepali-ui/react/checkout`          | eSewa, Khalti, connectIPS, Fonepay, card, COD as ui-sdk radio cards; bring your own logos |
+| `DeliverySlotPicker`                                                                                     | `@nepali-ui/react/checkout`          | Day (आज, भोलि, BS date) and time slot; skips Saturdays and holidays                       |
+
+Blocks in the registry: `checkout-form` (with delivery fees by `deliveryZone`) and `kyc-form`, both validated with `@nepali-ui/schemas`.
 
 Every one of them also ships as a styled Tailwind item in the registry (`apps/docs/registry.json`).
 
 ## Status
 
-Phases 0–2 of the plan. Known gaps before a first release:
+Phases 0–3 of the plan. Known gaps before a first release:
 
 - **ui-sdk is in beta** and pinned to `0.1.0-beta.20`; it needs React 19.
 - **Municipalities and wards** are not in `@nepali-ui/data` yet. `AddressFields` types them as text
@@ -125,4 +130,5 @@ Phases 0–2 of the plan. Known gaps before a first release:
   grouping, passport format) against the issuing offices. All of them can be overridden.
 - **`nepali-ui.dev`** in the registry URLs and the `@nepali-ui` npm scope are placeholders until
   they are registered.
+- **Legacy fonts:** Preeti-to-Unicode conversion isn't included yet; it needs a verified mapping table.
 - jsdom tests stub the popover and animation APIs; keyboard and screen-reader checks still need a browser.

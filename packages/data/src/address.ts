@@ -73,3 +73,30 @@ export function formatAddress(
   const landmark = address.landmark?.trim()
   return landmark ? `${line} (${landmark})` : line
 }
+
+/** The three districts of the Kathmandu valley, where many shops price delivery differently. */
+export const KATHMANDU_VALLEY_DISTRICTS: readonly string[] = ["kathmandu", "lalitpur", "bhaktapur"]
+
+export type DeliveryZone = "inside-valley" | "outside-valley"
+
+/**
+ * Inside or outside the Kathmandu valley, from the address's district, or `null` before one is
+ * chosen. Pass your own `zones` to price other areas: the first zone listing the district wins.
+ */
+export function deliveryZone<Zone extends string = DeliveryZone>(
+  address: Pick<Address, "districtId">,
+  zones?: ReadonlyArray<{ zone: Zone; districts: readonly string[] }>,
+  fallback?: Zone,
+): Zone | null {
+  if (!address.districtId) return null
+  if (zones) {
+    return (
+      zones.find((item) => item.districts.includes(address.districtId as string))?.zone ??
+      fallback ??
+      null
+    )
+  }
+  return (
+    KATHMANDU_VALLEY_DISTRICTS.includes(address.districtId) ? "inside-valley" : "outside-valley"
+  ) as Zone
+}

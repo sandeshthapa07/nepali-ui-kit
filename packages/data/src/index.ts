@@ -28,8 +28,11 @@ export function localName(item: { name: LocalizedName }, lang: Lang): string {
 }
 export {
   type Address,
+  type DeliveryZone,
+  deliveryZone,
   EMPTY_ADDRESS,
   type FormatAddressOptions,
   formatAddress,
+  KATHMANDU_VALLEY_DISTRICTS,
   type LocalLevelSource,
 } from "./address"

@@ -13,13 +13,15 @@ import { cn } from "@/lib/utils"
 export type PhoneInputProps = RootProps & {
   /** Placeholder for the text field. */
   placeholder?: string
+  /** `id` of the text field itself, for a `<label htmlFor>`. */
+  inputId?: string
 }
 
 /**
  * A styled Nepali phone field: +977, the number, and the operator badge.
  * It's your file now: drop the badge, move the prefix, or change the colors.
  */
-export function PhoneInput({ className, placeholder, ...props }: PhoneInputProps) {
+export function PhoneInput({ className, placeholder, inputId, ...props }: PhoneInputProps) {
   return (
     <PhoneInputRoot
       className={cn(
@@ -32,6 +34,7 @@ export function PhoneInput({ className, placeholder, ...props }: PhoneInputProps
     >
       <PhoneInputPrefix className="border-r pr-2 text-muted-foreground" />
       <PhoneInputField
+        id={inputId}
         placeholder={placeholder}
         className="h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground"
       />

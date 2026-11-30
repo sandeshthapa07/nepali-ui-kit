@@ -240,6 +240,120 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "nepali-text-input",
+      "type": "registry:ui",
+      "title": "Nepali Text Input",
+      "description": "Text fields that write Devanagari from romanized typing (namaste → नमस्ते), with Ctrl+Space to switch.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20"
+      ],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/registry/nepali-ui/nepali-text-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "payment-method-select",
+      "type": "registry:ui",
+      "title": "Payment Method Select",
+      "description": "eSewa, Khalti, connectIPS, Fonepay, card and cash on delivery as radio cards. Bring your own logos.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20"
+      ],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/registry/nepali-ui/payment-method-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "delivery-slot-picker",
+      "type": "registry:ui",
+      "title": "Delivery Slot Picker",
+      "description": "A delivery day and time slot; skips Saturdays and public holidays by default.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20",
+        "nepali-day-picker"
+      ],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/registry/nepali-ui/delivery-slot-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkout-form",
+      "type": "registry:block",
+      "title": "Checkout Form",
+      "description": "Contact, shipping and billing addresses, delivery slot, payment method and an order summary priced by delivery zone, validated with @nepali-ui/schemas.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20",
+        "@nepali-ui/data",
+        "@nepali-ui/schemas",
+        "nepali-day-picker"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://nepali-ui.dev/r/phone-input.json",
+        "https://nepali-ui.dev/r/shipping-billing-address.json",
+        "https://nepali-ui.dev/r/delivery-slot-picker.json",
+        "https://nepali-ui.dev/r/payment-method-select.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/checkout-form.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "kyc-form",
+      "type": "registry:block",
+      "title": "KYC Form",
+      "description": "A Nepali KYC form: names in English and Nepali, BS dates, family, citizenship, PAN, NID and addresses, validated with @nepali-ui/schemas.",
+      "dependencies": [
+        "@nepali-ui/react",
+        "@nepali-ui/core",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "@ui-sdk/react@0.1.0-beta.20",
+        "@nepali-ui/data",
+        "@nepali-ui/schemas"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://nepali-ui.dev/r/phone-input.json",
+        "https://nepali-ui.dev/r/address-fields.json",
+        "https://nepali-ui.dev/r/nepali-date-input.json",
+        "https://nepali-ui.dev/r/nepali-id-input.json",
+        "https://nepali-ui.dev/r/nepali-text-input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/kyc-form.tsx",
+          "type": "registry:block"
+        }
+      ]
     }
   ]
 }

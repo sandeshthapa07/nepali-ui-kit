@@ -50,6 +50,14 @@
       "types": "./dist/period-picker/index.d.ts",
       "default": "./dist/period-picker/index.js"
     },
+    "./checkout": {
+      "types": "./dist/checkout/index.d.ts",
+      "default": "./dist/checkout/index.js"
+    },
+    "./text-input": {
+      "types": "./dist/text-input/index.d.ts",
+      "default": "./dist/text-input/index.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

@@ -16,14 +16,19 @@ import {
 import { nepalId, phone } from "@nepali-ui/schemas"
 import { NEPAL_HOLIDAYS } from "nepali-day-picker/holidays"
 import * as React from "react"
+import { CheckoutForm } from "@/registry/blocks/checkout-form"
+import { KycForm } from "@/registry/blocks/kyc-form"
 import { AddressFields } from "@/registry/nepali-ui/address-fields"
+import { DeliverySlotPicker } from "@/registry/nepali-ui/delivery-slot-picker"
 import { HolidayCalendar } from "@/registry/nepali-ui/holiday-calendar"
 import { NepaliCalendar } from "@/registry/nepali-ui/nepali-calendar"
 import { NepaliDateInput } from "@/registry/nepali-ui/nepali-date-input"
 import { NepaliDatePicker } from "@/registry/nepali-ui/nepali-date-picker"
 import { NepaliDateRangePicker } from "@/registry/nepali-ui/nepali-date-range-picker"
 import { NepaliIdInput } from "@/registry/nepali-ui/nepali-id-input"
+import { NepaliTextarea, NepaliTextInput } from "@/registry/nepali-ui/nepali-text-input"
 import { NPRCurrencyInput } from "@/registry/nepali-ui/npr-currency-input"
+import { PaymentMethodSelect } from "@/registry/nepali-ui/payment-method-select"
 import { BsMonthPicker, FiscalYearPicker } from "@/registry/nepali-ui/period-pickers"
 import { PhoneInput } from "@/registry/nepali-ui/phone-input"
 import { ShippingBillingAddress } from "@/registry/nepali-ui/shipping-billing-address"
@@ -155,6 +160,59 @@ export function App() {
 
         <Section title={t("प्रमाणीकरण", "Validation schemas")} install="npm i @nepali-ui/schemas">
           <SchemaDemo lang={lang} />
+        </Section>
+
+        <Section
+          title={t("रोमनबाट नेपाली टाइप", "Romanized Nepali typing")}
+          install={`npx shadcn@latest add ${REGISTRY}/nepali-text-input.json`}
+        >
+          <div className="flex max-w-lg flex-col gap-3">
+            <NepaliTextInput aria-label={t("नाम", "Name")} placeholder="mero naam raam ho" />
+            <NepaliTextarea
+              aria-label={t("सन्देश", "Message")}
+              placeholder="namaste! tapaaIlaaI kasto chha?"
+            />
+            <p className="text-xs text-muted-foreground">
+              {t(
+                "Ctrl+Space ले रोमन टाइपिङ बन्द/खोल्छ।",
+                "Ctrl+Space switches romanized typing off and on.",
+              )}
+            </p>
+          </div>
+        </Section>
+
+        <Section
+          title={t("भुक्तानी विधि", "Payment method")}
+          install={`npx shadcn@latest add ${REGISTRY}/payment-method-select.json`}
+        >
+          <PaymentMethodSelect name="payment" />
+        </Section>
+
+        <Section
+          title={t("डेलिभरी समय", "Delivery slot")}
+          install={`npx shadcn@latest add ${REGISTRY}/delivery-slot-picker.json`}
+        >
+          <DeliverySlotPicker name="delivery" startOffset={1} events={NEPAL_HOLIDAYS} />
+        </Section>
+
+        <Section
+          title={t("चेकआउट फारम (ब्लक)", "Checkout form (block)")}
+          install={`npx shadcn@latest add ${REGISTRY}/checkout-form.json`}
+        >
+          <CheckoutForm
+            items={[
+              { id: "tea", name: t("इलाम चिया", "Ilam tea"), quantity: 2, price: 450 },
+              { id: "dhaka", name: t("ढाका टोपी", "Dhaka topi"), quantity: 1, price: 1200 },
+            ]}
+            onSubmit={(data) => window.alert(JSON.stringify(data, null, 2))}
+          />
+        </Section>
+
+        <Section
+          title={t("केवाइसी फारम (ब्लक)", "KYC form (block)")}
+          install={`npx shadcn@latest add ${REGISTRY}/kyc-form.json`}
+        >
+          <KycForm onSubmit={(data) => window.alert(JSON.stringify(data, null, 2))} />
         </Section>
 
         <Section

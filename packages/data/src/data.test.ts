@@ -60,3 +60,15 @@ describe("formatAddress", async () => {
     ).toBe("ठमेल, काठमाडौं महानगरपालिका-२६, काठमाडौं")
   })
 })
+
+describe("deliveryZone", async () => {
+  const { deliveryZone } = await import("./index")
+  test("valley or not, or custom zones", () => {
+    expect(deliveryZone({ districtId: "lalitpur" })).toBe("inside-valley")
+    expect(deliveryZone({ districtId: "kaski" })).toBe("outside-valley")
+    expect(deliveryZone({ districtId: null })).toBeNull()
+    const zones = [{ zone: "pokhara", districts: ["kaski"] }]
+    expect(deliveryZone({ districtId: "kaski" }, zones, "elsewhere")).toBe("pokhara")
+    expect(deliveryZone({ districtId: "jhapa" }, zones, "elsewhere")).toBe("elsewhere")
+  })
+})
